@@ -1,0 +1,14 @@
+[build]
+  # 纯静态站点，无需构建命令；发布目录为项目根
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # 图片等静态资源缓存
+    Cache-Control = "public, max-age=3600"
+    X-Content-Type-Options = "nosniff"
+
+# 禁用 Jekyll（避免 Netlify 把以 _ 开头的目录忽略）
+[build.processing]
+  skip_processing = true
