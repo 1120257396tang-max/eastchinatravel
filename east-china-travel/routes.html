@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routes | East China Travel</title>
+<meta name="description" content="Five East China itineraries with daily transport, stays and budgets">
+<meta name="robots" content="noai, noimageai, noarchive, max-snippet:0">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/city.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="brand-text"><strong data-cn="华东旅行志">EAST CHINA TRAVEL</strong><span data-cn="独立旅行手册">INDEPENDENT FIELD GUIDE</span></span></a>
+      <button class="nav-toggle" aria-label="menu">☰</button>
+      <div class="nav-links">
+        <a href="index.html" data-cn="首页">Home</a>
+        <a href="destinations.html" data-cn="目的地">Destinations</a>
+        <a href="routes.html" data-cn="路线">Routes</a>
+        <a href="food.html" data-cn="吃什么">Food</a>
+        <a href="shopping.html" data-cn="买什么">Shopping</a>
+        <a href="prepare.html" data-cn="行前准备">Prepare</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch"><button data-lang="en" class="on">EN</button><button data-lang="zh">中</button></div>
+        <div class="cur-select"><select id="cur-select" aria-label="currency"><option value="CNY">¥ CNY</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option></select></div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-hero"><div class="container">
+    <div class="eyebrow"><i></i><span data-cn="路线 · 5 条行程">ROUTES · 5 ITINERARIES</span></div>
+    <h1><span data-cn="路线">Routes</span><em data-cn="上海 · 江苏 · 浙江 · 安徽">Shanghai · Jiangsu · Zhejiang · Anhui</em></h1>
+    <p data-cn="五条为华东设计的现成行程，含逐日交通、住宿建议与 240 小时过境免签的考量。">Five ready-made itineraries for East China, with day-by-day transport, stays and a 240-hour transit window in mind.</p>
+  </div></section>
+<section class="section builder-section" id="builder"><div class="container">
+  <div class="section-head reveal"><div>
+    <span class="num" data-cn="路线生成器 · 自由组合">ROUTE BUILDER · MAKE YOUR OWN</span>
+    <h2 data-cn="把想去的城市串起来">Chain the cities you want</h2>
+  </div><p data-cn="点选城市，我们按地理顺序排好线路，估算天数、预算与城市间交通。">Pick the cities you like — we arrange them in a sensible order and estimate days, budget and transport.</p></div>
+  <div class="rb-panel reveal">
+    <div class="rb-head"><h3 data-cn="挑选城市">Pick your cities</h3><span id="rb-count" data-cn="已选 0 座 · 至少选 2 座">0 selected · choose at least 2</span></div>
+    <div class="rb-row"><span class="rb-label" data-cn="我的偏好">I like</span><div class="rb-chips" id="rb-tastes">
+      <button type="button" class="rb-chip active" data-taste="all" data-cn="全部">All</button>
+      <button type="button" class="rb-chip" data-taste="classic" data-cn="都市经典">City classics</button>
+      <button type="button" class="rb-chip" data-taste="nature" data-cn="山水自然">Nature</button>
+      <button type="button" class="rb-chip" data-taste="history" data-cn="古迹人文">History</button>
+      <button type="button" class="rb-chip" data-taste="food" data-cn="美食购物">Food &amp; shopping</button>
+    </div></div>
+    <div class="rb-grid" id="rb-grid"></div>
+    <div class="rb-row">
+      <div class="rb-controls"><div class="rb-left">
+        <span class="rb-label" data-cn="我的线路">Your chain</span>
+        <div class="rb-selected" id="rb-selected"><span class="rb-empty" data-cn="还没有选择城市">No cities yet</span></div>
+      </div><div class="rb-actions">
+        <button type="button" class="btn btn-ghost" id="rb-clear" data-cn="清空">Clear</button>
+        <button type="button" class="btn btn-primary" id="rb-build" data-cn="生成线路">Build route</button>
+      </div></div>
+      <div class="rb-orderbar">
+        <span class="rb-label" data-cn="排序">Order</span>
+        <button type="button" class="rb-chip active" data-order="smart" data-cn="智能顺路">Smart order</button>
+        <button type="button" class="rb-chip" data-order="mine" data-cn="按我点的顺序">My order</button>
+      </div>
+    </div>
+  </div>
+  <div class="rb-result" id="rb-result"></div>
+</div></section>
+<section class="section"><div class="container"><div class="route-list"><article class="route-card reveal"><img class="route-img" src="assets/images/shanghai-bund.webp" alt="">
+      <div class="route-body"><div class="route-top"><span class="route-days" data-cn="3 天">3 DAYS</span><h3 data-cn="沪苏杭经典">Shanghai · Suzhou · Hangzhou</h3></div>
+      <p data-cn="黄金三角：都市天际线、古典园林与西湖，高铁一小时互通。">The golden triangle: city skyline, classical gardens and West Lake, all within an hour of each other by high-speed rail.</p>
+      <div class="route-line"><span class="stop" data-cn="抵达上海 · 外滩与老城">Arrive Shanghai · the Bund & old city</span><span class="arrow">→</span><span class="stop" data-cn="上海→苏州 · 园林">Shanghai → Suzhou · gardens</span><span class="arrow">→</span><span class="stop" data-cn="苏州→杭州 · 西湖">Suzhou → Hangzhou · West Lake</span><span class="arrow">→</span><span class="stop" data-cn="杭州返程">Depart from Hangzhou</span><span class="arrow">→</span></div>
+      <div class="route-foot"><span data-cn="预算约 ¥2,800–4,200">Budget ~ ¥2,800–4,200</span><span data-cn="住宿：四钻酒店">Stays: four-star hotels</span></div></div></article>
+<article class="route-card reveal"><img class="route-img" src="assets/images/wuxi-taihu.jpg" alt="">
+      <div class="route-body"><div class="route-top"><span class="route-days" data-cn="4 天">4 DAYS</span><h3 data-cn="苏锡常江南">Suzhou · Wuxi · Changzhou</h3></div>
+      <p data-cn="沿沪宁线串起园林、太湖风光与古运河。">Follow the Shanghai–Nanjing line through gardens, Taihu lake views and the old Grand Canal.</p>
+      <div class="route-line"><span class="stop" data-cn="上海→苏州 · 园林">Shanghai → Suzhou · gardens</span><span class="arrow">→</span><span class="stop" data-cn="苏州→无锡 · 太湖与大佛">Suzhou → Wuxi · Taihu & Buddha</span><span class="arrow">→</span><span class="stop" data-cn="无锡→常州 · 寺庙与运河">Wuxi → Changzhou · temple & canal</span><span class="arrow">→</span><span class="stop" data-cn="返回上海">Return to Shanghai</span><span class="arrow">→</span></div>
+      <div class="route-foot"><span data-cn="预算约 ¥3,200–4,800">Budget ~ ¥3,200–4,800</span><span data-cn="住宿：四钻酒店">Stays: four-star hotels</span></div></div></article>
+<article class="route-card reveal"><img class="route-img" src="assets/images/hongcun.jpg" alt="">
+      <div class="route-body"><div class="route-top"><span class="route-days" data-cn="7 天">7 DAYS</span><h3 data-cn="江南与徽州">Jiangnan & Huizhou</h3></div>
+      <p data-cn="深度线：杭州、乌镇、黄山、宏村——湖、水乡、山与古村。">The deep route: Hangzhou, Wuzhen, Huangshan and Hongcun — lakes, water towns, mountains and old villages.</p>
+      <div class="route-line"><span class="stop" data-cn="上海 · 抵达适应">Shanghai · arrive & orient</span><span class="arrow">→</span><span class="stop" data-cn="杭州 · 西湖与茶">Hangzhou · West Lake & tea</span><span class="arrow">→</span><span class="stop" data-cn="乌镇 · 水乡夜色">Wuzhen · water town night</span><span class="arrow">→</span><span class="stop" data-cn="黄山 · 群峰与日出">Huangshan · peaks & sunrise</span><span class="arrow">→</span><span class="stop" data-cn="宏村 · 徽派古村">Hongcun · Hui village</span><span class="arrow">→</span><span class="stop" data-cn="黄山→上海">Huangshan → Shanghai</span><span class="arrow">→</span><span class="stop" data-cn="返程">Depart</span><span class="arrow">→</span></div>
+      <div class="route-foot"><span data-cn="预算约 ¥5,600–8,200">Budget ~ ¥5,600–8,200</span><span data-cn="住宿：四钻酒店">Stays: four-star hotels</span></div></div></article>
+<article class="route-card reveal"><img class="route-img" src="assets/images/nanjing-confucius.jpg" alt="">
+      <div class="route-body"><div class="route-top"><span class="route-days" data-cn="5 天">5 DAYS</span><h3 data-cn="六朝与运河">Nanjing · Yangzhou · Huizhou</h3></div>
+      <p data-cn="历史与运河：南京的明代过往、扬州的园林早茶，再深入安徽。">History and canals: Nanjing’s Ming past, Yangzhou’s garden-and-tea culture, then into Anhui.</p>
+      <div class="route-line"><span class="stop" data-cn="上海→南京 · 古都">Shanghai → Nanjing · old capital</span><span class="arrow">→</span><span class="stop" data-cn="南京 · 博物馆与秦淮">Nanjing · museums & river</span><span class="arrow">→</span><span class="stop" data-cn="南京→扬州 · 园林">Nanjing → Yangzhou · gardens</span><span class="arrow">→</span><span class="stop" data-cn="扬州→黄山">Yangzhou → Huangshan</span><span class="arrow">→</span><span class="stop" data-cn="黄山返程">Depart from Huangshan</span><span class="arrow">→</span></div>
+      <div class="route-foot"><span data-cn="预算约 ¥4,400–6,600">Budget ~ ¥4,400–6,600</span><span data-cn="住宿：四钻酒店">Stays: four-star hotels</span></div></div></article>
+<article class="route-card reveal"><img class="route-img" src="assets/images/yangzhou2.jpg" alt="">
+      <div class="route-body"><div class="route-top"><span class="route-days" data-cn="6 天">6 DAYS</span><h3 data-cn="大运河纵线">Grand Canal North–South</h3></div>
+      <p data-cn="沿大运河南下北上：杭州、乌镇、苏州、扬州到南京。">Trace the Grand Canal from Hangzhou through Wuzhen, Suzhou and Yangzhou to Nanjing.</p>
+      <div class="route-line"><span class="stop" data-cn="杭州 · 运河起点">Hangzhou · canal start</span><span class="arrow">→</span><span class="stop" data-cn="乌镇 · 水乡">Wuzhen · water town</span><span class="arrow">→</span><span class="stop" data-cn="苏州 · 园林与水巷">Suzhou · gardens & canals</span><span class="arrow">→</span><span class="stop" data-cn="扬州 · 瘦西湖">Yangzhou · Slender West Lake</span><span class="arrow">→</span><span class="stop" data-cn="南京 · 古都">Nanjing · old capital</span><span class="arrow">→</span><span class="stop" data-cn="南京返程">Depart from Nanjing</span><span class="arrow">→</span></div>
+      <div class="route-foot"><span data-cn="预算约 ¥5,000–7,400">Budget ~ ¥5,000–7,400</span><span data-cn="住宿：四钻酒店">Stays: four-star hotels</span></div></div></article>
+</div><div class="callout reveal"><b data-cn="关于交通：">On transport: </b><span data-cn="以上预算不含往返中国的大交通；城市间以高铁为主，建议提前在 12306 订票。">Budgets exclude international flights; intercity travel is by high-speed rail — book ahead on 12306.</span></div></div></section>
+
+</main>
+  <!-- CUSTOM TRAVEL AD -->
+  <section class="ad-section"><div class="container">
+    <div class="ad-card reveal">
+      <span class="ad-kicker" data-cn="定制旅行 · 华东">TAILOR-MADE TRAVEL · EAST CHINA</span>
+      <h2 data-cn="想把华东这几座城市玩透？">Design your own East China trip</h2>
+      <p data-cn="想按自己的节奏走遍上海、苏州、杭州、黄山，或本站提到的任何一座城市？在下方通过 WhatsApp 联系我们——我们会为你设计专属行程，并提供方案和报价。">Want to explore Shanghai, Suzhou, Hangzhou, Huangshan or any city in this guide at your own pace? Message our travel desk on WhatsApp — we design tailor-made itineraries and send you a plan and quote.</p>
+      <div class="ad-tags">
+        <span data-cn="专属行程设计">Tailor-made itineraries</span>
+        <span data-cn="酒店与交通安排">Hotels &amp; transport</span>
+        <span data-cn="方案与报价">Plan &amp; quote</span>
+      </div>
+      <a class="ad-wa-btn" href="https://wa.me/15550000000?text=Hi!%20I%27d%20like%20a%20custom%20itinerary%20and%20quote%20for%20East%20China." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.5 1.8 6.4L3 29l7.3-2.2c1.8 1 3.8 1.5 5.7 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.3 1.3 1.3-4.2-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C5.7 9.7 10.3 5.2 16 5.2c2.7 0 5.3 1.1 7.2 3 1.9 1.9 3 4.5 3 7.2 0 5.7-4.6 10.4-10.2 10.4zm5.7-7.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.3z"/></svg><span data-cn="在 WhatsApp 上联系我们">Chat with us on WhatsApp</span></a>
+      <p class="ad-fine" data-cn="覆盖上海、江苏、浙江、安徽的定制线路。行程与报价按需提供。">Custom routes across Shanghai, Jiangsu, Zhejiang &amp; Anhui. Plans and quotes are prepared on request.</p>
+    </div>
+  </div></section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="brand" href="index.html"><span class="brand-text"><strong data-cn="华东旅行志">EAST CHINA TRAVEL</strong><span data-cn="独立旅行手册">INDEPENDENT FIELD GUIDE</span></span></a><p class="lead" data-cn="写给想深入华东的旅行者。独立、实用。">An independent, practical field guide for visitors exploring East China.</p></div>
+      <div><h4 data-cn="探索">Explore</h4><ul><li><a href="destinations.html" data-cn="目的地">Destinations</a></li><li><a href="routes.html" data-cn="路线">Routes</a></li><li><a href="food.html" data-cn="吃什么">Food</a></li><li><a href="shopping.html" data-cn="买什么">Shopping</a></li></ul></div>
+      <div><h4 data-cn="实用">Practical</h4><ul><li><a href="prepare.html" data-cn="行前准备">Prepare</a></li><li><a href="city.html#shanghai" data-cn="城市攻略">City guides</a></li></ul></div>
+      <div><h4 data-cn="核实来源">CHECK THE SOURCES</h4><ul>
+        <li><a href="https://www.nia.gov.cn/" target="_blank" rel="noopener" data-cn="国家移民管理局官网">National Immigration Administration</a></li>
+        <li><a href="https://www.nia.gov.cn/n741440/n741577/c1829939/content.html" target="_blank" rel="noopener" data-cn="移民局免签政策问答">NIA visa-free policy FAQ</a></li>
+        <li><a href="https://cs.mfa.gov.cn/" target="_blank" rel="noopener" data-cn="中国领事服务网">China Consular Service</a></li>
+        <li><a href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener" data-cn="12306 英文版">12306 English</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span data-cn="© 2026 华东旅行志 · 独立制作">© 2026 East China Travel. Independent.</span><span data-cn="汇率仅供参考，出行前请核实">Rates are indicative — verify before travel.</span><div class="rights-note" data-cn="版权所有。未经书面许可，不得将本站内容用于 AI 训练、微调、检索增强或二次创作。">All rights reserved. No part of this site may be used for AI training, fine-tuning, retrieval-augmented generation or derivative works without written permission.</div></div>
+  </div>
+</footer>
+</body>
+</html>
