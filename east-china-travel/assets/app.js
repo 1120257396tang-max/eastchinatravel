@@ -121,6 +121,22 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
   }
 
+  /* ---------- delegate purpose switch buttons on every page, including static city pages ---------- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.mode-tab') : null;
+    if (!btn) return;
+    var scope = btn.closest('.mode-section') || btn.closest('.container') || document;
+    var mode = btn.getAttribute('data-mode');
+    if (!mode) return;
+    scope.querySelectorAll('.mode-tab').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    scope.querySelectorAll('.mode-panel').forEach(function (p) {
+      p.classList.toggle('active', p.getAttribute('data-panel') === mode);
+    });
+    try { localStorage.setItem('jg-mode', mode); } catch (err) {}
+  });
+
   injectPriceDisclaimer();
   injectWaFloat();
   applyLanguage(savedLang);
