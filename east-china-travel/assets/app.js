@@ -868,7 +868,8 @@
 
     templates = Array.prototype.slice.call(grid.querySelectorAll('.dest-card'));
     templates.forEach(function (card) {
-      var m = (card.getAttribute('href') || '').match(/#([a-z]+)/);
+      var href = card.getAttribute('href') || '';
+      var m = href.match(/\/city\/([a-z]+)/) || href.match(/#([a-z]+)/);
       if (m) card.setAttribute('data-city', m[1]);
     });
 
