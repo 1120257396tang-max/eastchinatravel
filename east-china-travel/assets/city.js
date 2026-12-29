@@ -229,77 +229,859 @@
   ];
 
   var MODE_META = {
-    biz: { en: "Business", zh: "商务", enD: "Meetings, clients & exhibitions — efficiency first", zhD: "会议、客户与会展——效率优先" },
-    trip: { en: "Bleisure", zh: "差旅", enD: "Spare hours between meetings, or a weekend extended", zhD: "会议间隙的碎片时间，或顺延的周末" },
-    vaca: { en: "Vacation", zh: "度假", enD: "Slow down, stay well and properly recharge", zhD: "放慢脚步、住好一点、彻底放松" },
-    tour: { en: "Discovery", zh: "旅行", enD: "Sights, history and culture, done in depth", zhD: "景点、历史与文化，深度探索" },
-  };
-  var MODE_ORDER = ["biz", "trip", "vaca", "tour"];
+ "travel": {
+  "en": "Travel",
+  "zh": "旅行",
+  "enD": "Culture, family, food, city life & nature",
+  "zhD": "文化旅行 · 家庭旅行 · 美食 · 城市生活 · 自然体验"
+ },
+ "business": {
+  "en": "Business",
+  "zh": "商务",
+  "enD": "Business visits, company tours, market research & trade",
+  "zhD": "商务访问 · 企业参访 · 市场考察 · 供应链与贸易"
+ },
+ "special": {
+  "en": "Special Trips",
+  "zh": "特殊行程",
+  "enD": "Photo shoots, anniversaries, weddings, wellness & extended stays",
+  "zhD": "旅拍 · 纪念日 · 婚礼 · 康养照护 · 长期停留"
+ }
+};
+  var MODE_ORDER = ["travel", "business", "special"];
   var CITY_MODES = {
-    "shanghai": {
-      biz: { lede: { en: "China's business capital: Lujiazui's financial towers, Jing'an and People's Square for meetings, two airports and four high-speed rail stations.", zh: "中国的商务中心：陆家嘴金融城、静安与人民广场的会议资源，两大机场加四座高铁站衔接全国。" }, items: [{ en: "Base in Lujiazui or Jing'an — business centres, interpretation and meeting rooms are on site, and client visits are half a day apart at most.", zh: "住陆家嘴或静安——商务中心、同传与会议室齐备，客户拜访半天内基本都能覆盖。" }, { en: "Pair a tower-top meeting with a client dinner: private rooms on the Bund or in Xintiandi work best for hosting.", zh: "高楼会议之后接客户晚宴：外滩或新天地的包间最适合招待。" }, { en: "Hongqiao hub puts the airport and high-speed rail together — same-day client visits across the Yangtze Delta are realistic.", zh: "虹桥枢纽把机场与高铁连成一体，长三角当日往返拜访客户很现实。" }], note: { en: "In exhibition season (such as CIIE) hotels fill up fast and rates jump — book two to three months ahead.", zh: "展会旺季（如进博会）酒店紧张且涨价，至少提前两三个月订。" } },
-      trip: { lede: { en: "Gaps between meetings are fragmented; Shanghai's metro is cheap, clean and QR-code simple, so half a day is enough for a real detour.", zh: "出差间隙时间零碎，上海地铁便宜、干净、扫码即走，半天就能安排一段像样的探索。" }, items: [{ en: "Walk a stretch of the Bund between calls — the skyline at blue hour takes about an hour.", zh: "会议间隙去外滩走一段，蓝调时刻的天际线一小时足够。" }, { en: "Wukang Road offers coffee and a tree-lined stroll when you need an hour or two to reset.", zh: "想留出一两小时放松，就去武康路喝咖啡、走林荫道。" }, { en: "High-speed rail reaches Suzhou in 25 minutes and Hangzhou in an hour — extend a work trip by one easy night.", zh: "高铁 25 分钟到苏州、1 小时到杭州，顺延一晚非常轻松。" }], note: { en: "Small shops rarely take foreign cards — set up Alipay or WeChat Pay with an international card before arrival.", zh: "小店基本不收外卡，抵达前用国际卡开通支付宝或微信支付。" } },
-      vaca: { lede: { en: "Not a classic resort city, but world-class hotels, spas and fine dining make a genuinely restful urban break.", zh: "上海不是传统度假地，但顶级酒店、水疗与精致餐饮，足以构成一次真正放松的都市假期。" }, items: [{ en: "Take a Bund-view suite and leave the morning for breakfast and the river — no checklist.", zh: "选外滩景观套房，把早晨留给早餐和江景，不排景点清单。" }, { en: "Swap one more museum for a long spa afternoon.", zh: "用一整个下午的水疗，代替再多一个博物馆。" }, { en: "A weekend rail trip to a water town or Hangzhou changes the scene in an hour.", zh: "周末高铁去水乡或杭州，一小时切换场景。" }], note: { en: "Business-district hotels often drop their rates at weekends — better value for a leisure stay.", zh: "商务区酒店周末常降价，休闲住宿性价比反而更高。" } },
-      tour: { lede: { en: "Old and new China side by side: free walks, serious museums and a skyline that needs no ticket.", zh: "新旧中国在同一座城并肩：免费步道、扎实的博物馆，还有不需要门票的天际线。" }, items: [{ en: "Morning at Yu Garden and the old bazaar; afternoon on Wukang Road and the former French concession.", zh: "上午豫园与老城厢，下午武康路与原法租界。" }, { en: "Dusk on the Bund, then the lights of Nanjing Road.", zh: "傍晚外滩蓝调，之后南京路看灯。" }, { en: "Shanghai Tower deck for the full skyline; on rainy days, Shanghai Museum or Power Station of Art.", zh: "上海中心观光厅看全景；雨天改去上海博物馆或 PSA。" }], note: { en: "The Bund is free; book the observation deck online in advance for a timed slot.", zh: "外滩免费；观光厅需提前网上订分时票。" } },
+ "shanghai": {
+  "travel": {
+   "lede": {
+    "en": "Old and new China side by side: free walks, serious museums and a skyline that needs no ticket.",
+    "zh": "新旧中国在同一座城并肩：免费步道、扎实的博物馆，还有不需要门票的天际线。"
+   },
+   "items": [
+    {
+     "en": "Morning at Yu Garden and the old bazaar; afternoon on Wukang Road and the former French concession.",
+     "zh": "上午豫园与老城厢，下午武康路与原法租界。"
     },
-    "suzhou": {
-      biz: { lede: { en: "A manufacturing and garden city on the Shanghai–Nanjing line; the SIP business district near Jinji Lake hosts many foreign firms.", zh: "沪宁线上的制造业与园林城市；金鸡湖畔的工业园区聚集大量外资企业。" }, items: [{ en: "Stay near Jinji Lake for modern business hotels and quick access to SIP offices.", zh: "住金鸡湖附近，现代商务酒店多、到园区公司快。" }, { en: "Pair a factory or supplier visit with a formal dinner in a garden-side private room.", zh: "参观工厂或供应商之后，安排在园林旁包间正式晚宴。" }, { en: "Shanghai Hongqiao is 25–30 minutes by rail — same-day meetings in both cities are easy.", zh: "高铁 25–30 分钟到上海虹桥，两城当日会议很方便。" }], note: { en: "Garden tickets are often timed; book online and arrive early if a visit is on the agenda.", zh: "园林票常分时段，若安排参观请网上订票并早到。" } },
-      trip: { lede: { en: "The easiest day trip from Shanghai — high-speed rail in half an hour makes Suzhou a natural one-night extension.", zh: "从上海出发最轻松的当日往返——半小时高铁让苏州成为天然的一晚延展。" }, items: [{ en: "Leave luggage at the station or hotel, then head straight to a garden before the 10am crowds.", zh: "行李寄车站或酒店，赶在上午 10 点人潮前去园林。" }, { en: "A half-day between meetings: Humble Administrator's Garden plus a Pingjiang Road tea stop.", zh: "会议间隙半天：拙政园加平江路喝茶。" }, { en: "Evening trains back to Shanghai run late, so there is no need to cut a dinner short.", zh: "回上海的晚班高铁很晚，不必过早结束晚宴。" }], note: { en: "Keep the passport handy — rail and hotel check-in both require it.", zh: "随身带护照——乘高铁和酒店入住都要用。" } },
-      vaca: { lede: { en: "Canals, classical gardens and slow teahouses make Suzhou a gentle, walkable retreat.", zh: "水巷、古典园林与慢悠悠的茶馆，让苏州成为温和宜走的休憩地。" }, items: [{ en: "Stay inside the old town near Pingjiang Road and step out onto canals at dawn.", zh: "住平江路附近老城内，清晨出门就是水巷。" }, { en: "Choose one garden and linger, rather than rushing through three.", zh: "挑一座园林慢慢逛，好过走马观花三座。" }, { en: "Take a short hand-rowed boat and an afternoon tea break — that is the pace here.", zh: "坐一小段手摇船、喝个下午茶——这才是苏州的节奏。" }], note: { en: "The famous gardens get busy after 10am; early morning is the quiet window.", zh: "名园上午 10 点后拥挤，清晨才是安静时段。" } },
-      tour: { lede: { en: "A city of classical gardens and canals, with a museum scene to match — the UNESCO sites are the draw.", zh: "古典园林与水巷之城，博物馆同样精彩——世界遗产是核心看点。" }, items: [{ en: "Humble Administrator's Garden early, then Suzhou Museum and Lion Grove Garden.", zh: "清早拙政园，接着苏州博物馆与狮子林。" }, { en: "Lingering Garden for rockeries and spatial design.", zh: "留园看假山与空间布局。" }, { en: "Walk Pingjiang Road and take a canal boat in the evening.", zh: "傍晚逛平江路并坐水巷游船。" }], note: { en: "Buy garden tickets online; entry is often timed and sells out on holidays.", zh: "园林票网上买，常分时段、节假日易售罄。" } },
+    {
+     "en": "Dusk on the Bund, then the lights of Nanjing Road.",
+     "zh": "傍晚外滩蓝调，之后南京路看灯。"
     },
-    "wuxi": {
-      biz: { lede: { en: "A lakeside manufacturing hub on the Shanghai–Nanjing line, known for industry and a growing convention scene.", zh: "沪宁线上的太湖制造重镇，工业基础雄厚、会展业成长中。" }, items: [{ en: "Stay in the city centre or beside Taihu for business hotels with lake views for clients.", zh: "住市中心或太湖边，商务酒店带湖景，适合招待客户。" }, { en: "Combine a supplier visit with a Taihu-side dinner for a memorable client evening.", zh: "供应商拜访之后安排太湖边晚宴，招待效果更好。" }, { en: "Wuxi Station sits on the main high-speed line — Shanghai and Nanjing are about an hour away.", zh: "无锡站在沪宁高铁主线上，到上海、南京约一小时。" }], note: { en: "Lingshan is well outside the centre — allow a full half a day if it is on the schedule.", zh: "灵山离市区较远，若安排行程请预留整整半天。" } },
-      trip: { lede: { en: "A natural stopover between Shanghai and Nanjing, with enough to fill a free afternoon.", zh: "沪宁之间天然的中转站，空闲一个下午也有东西可看。" }, items: [{ en: "Turtle Head Park fills a two-to-three hour gap with classic Taihu views.", zh: "鼋头渚用两三小时看经典太湖风光，正好填满空档。" }, { en: "An evening on Nanchang Street is an easy, low-effort wind-down after meetings.", zh: "会后去南长街走走，是省心的放松方式。" }, { en: "Continue by rail the same evening to Suzhou or Nanjing.", zh: "当晚可继续乘高铁去苏州或南京。" }], note: { en: "Cherry blossom season in spring is the busiest — book rooms well ahead.", zh: "春季樱花季最拥挤，房间要提前订。" } },
-      vaca: { lede: { en: "Lake scenery, a giant Buddha and slow canal evenings make Wuxi a relaxed, easy-going break.", zh: "太湖风光、青铜大佛与慢悠悠的运河夜，让无锡成为轻松自在的假期。" }, items: [{ en: "Stay beside Taihu and wake to lake views instead of a city rush.", zh: "住太湖边，醒来就是湖景，不必赶城市节奏。" }, { en: "Split a day between Turtle Head Park and a long tea break.", zh: "把一天分给鼋头渚和一场漫长的喝茶。" }, { en: "Take the old-canal boat at night for a calm, scenic evening.", zh: "夜里坐古运河游船，安静又好看。" }], note: { en: "Spring cherry blossom at Turtle Head Park draws big crowds — go early or in a quieter season.", zh: "鼋头渚春季樱花人潮汹涌，早去或选更清净的季节。" } },
-      tour: { lede: { en: "Taihu views, a monumental Buddha and an old canal street cover Wuxi's essentials.", zh: "太湖风光、恢弘大佛与古运河街，覆盖无锡精华。" }, items: [{ en: "Morning at Turtle Head Park for Taihu views.", zh: "上午鼋头渚看太湖。" }, { en: "Afternoon at the Lingshan Grand Buddha.", zh: "下午看灵山大佛。" }, { en: "Evening on Nanchang Street by the old canal.", zh: "傍晚逛古运河边的南长街。" }], note: { en: "Lingshan is a themed park some distance from the centre — transport and time need planning.", zh: "灵山是主题园区、离市区远，交通和时间都要规划。" } },
+    {
+     "en": "Shanghai Tower deck for the full skyline; on rainy days, Shanghai Museum or Power Station of Art.",
+     "zh": "上海中心观光厅看全景；雨天改去上海博物馆或 PSA。"
     },
-    "changzhou": {
-      biz: { lede: { en: "A manufacturing city between Nanjing and Shanghai on the high-speed line, with industrial parks and a growing business base.", zh: "沪宁高铁之间的制造业城市，工业园区聚集、商务基础稳步增长。" }, items: [{ en: "Stay near the station or city centre for fast rail links and client access.", zh: "住车站或市中心附近，高铁与客户拜访都快。" }, { en: "Combine an industrial-park visit with a dinner on Qingguo Lane's old street.", zh: "园区参观之后，安排在青果巷老街晚餐。" }, { en: "Same-day meetings in both Nanjing and Shanghai are realistic from here.", zh: "从这里当天往返南京、上海开会都很现实。" }], note: { en: "Theme parks need a full separate day — do not mix them into a business schedule.", zh: "主题乐园需单独留一整天，不要塞进商务日程。" } },
-      trip: { lede: { en: "An easy stop on the Shanghai–Nanjing route, useful when a meeting leaves an afternoon free.", zh: "沪宁线上的便捷一站，会议空出一个下午时很实用。" }, items: [{ en: "Tianning Temple and its pagoda fill a compact one-to-two hour visit.", zh: "天宁寺与宝塔用一两小时就能逛完。" }, { en: "Walk the Qingguo Lane old street for a quick local flavour.", zh: "逛青果巷老街，快速感受当地风味。" }, { en: "An evening stroll along the Grand Canal is a pleasant, low-key close to the day.", zh: "傍晚上古运河散步，是低调舒服的收尾。" }], note: { en: "Changzhou works best as a day trip from Nanjing or Shanghai rather than a long stay.", zh: "常州更适合从南京或上海当日往返，不必久留。" } },
-      vaca: { lede: { en: "Theme parks and canal walks make Changzhou a family-friendly, easy-paced short break.", zh: "主题乐园与运河漫步，让常州成为亲子友好、节奏轻快的短假。" }, items: [{ en: "China Dinosaur Park is a full-day family highlight — plan it as the anchor.", zh: "中华恐龙园是亲子一整天的重头戏，可作核心安排。" }, { en: "Balance the excitement with a calm evening walk by the Grand Canal.", zh: "用古运河边的安静晚间散步，平衡乐园的热闹。" }, { en: "Keep the schedule light — Changzhou rewards an unhurried stay.", zh: "日程放松些——常州适合不赶时间的停留。" }], note: { en: "Theme-park tickets are cheaper online and queues are shorter on weekdays.", zh: "乐园票网上更便宜，工作日排队更短。" } },
-      tour: { lede: { en: "A canal city with a big temple, old lanes and a theme park for families.", zh: "运河城市，有大寺、老街，也有适合亲子的主题乐园。" }, items: [{ en: "Morning at Tianning Temple and the pagoda.", zh: "上午天宁寺与宝塔。" }, { en: "Afternoon on Qingguo Lane old street.", zh: "下午青果巷老街。" }, { en: "Evening walk along the Grand Canal.", zh: "傍晚逛古运河。" }], note: { en: "The Grand Canal runs through the centre — an evening walk needs no ticket or planning.", zh: "大运河穿城而过，傍晚散步无需门票、也无需特别计划。" } },
+    {
+     "en": "Take a Bund-view suite and leave the morning for breakfast and the river — no checklist.",
+     "zh": "选外滩景观套房，把早晨留给早餐和江景，不排景点清单。"
+    }
+   ],
+   "note": {
+    "en": "The Bund is free; book the observation deck online in advance for a timed slot.",
+    "zh": "外滩免费；观光厅需提前网上订分时票。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "China's business capital: Lujiazui's financial towers, Jing'an and People's Square for meetings, two airports and four high-speed rail stations.",
+    "zh": "中国的商务中心：陆家嘴金融城、静安与人民广场的会议资源，两大机场加四座高铁站衔接全国。"
+   },
+   "items": [
+    {
+     "en": "Base in Lujiazui or Jing'an — business centres, interpretation and meeting rooms are on site, and client visits are half a day apart at most.",
+     "zh": "住陆家嘴或静安——商务中心、同传与会议室齐备，客户拜访半天内基本都能覆盖。"
     },
-    "hangzhou": {
-      biz: { lede: { en: "A digital-economy and e-commerce hub with strong conference facilities, one hour from Shanghai.", zh: "数字经济与电商重镇，会展设施完善，距上海一小时高铁。" }, items: [{ en: "Stay near Wulin or the lake for conference venues, business hotels and client dinners.", zh: "住武林或西湖附近，会展场地、商务酒店与客户晚宴都方便。" }, { en: "Pair a meeting with a refined lake-view dinner to impress visiting clients.", zh: "会议之后安排湖景精致晚宴，招待来访客户很得体。" }, { en: "Hangzhou East links by high-speed rail to Shanghai in about an hour for same-day commuting.", zh: "杭州东站高铁约一小时到上海，当日通勤可行。" }], note: { en: "Conference and hotel demand peaks during major expos — reserve early.", zh: "大型展会期间会场与酒店紧张，请尽早预订。" } },
-      trip: { lede: { en: "One hour from Shanghai, Hangzhou is the classic work-trip extension with a genuinely pleasant evening.", zh: "距上海一小时，杭州是出差延展的经典选择，夜晚也确实舒服。" }, items: [{ en: "After meetings, walk the lakeside at Wulin Square or the Su Causeway at dusk.", zh: "会后去武林广场湖边或苏堤散步看黄昏。" }, { en: "A half-day slot works for Lingyin Temple and Longjing tea, or an old-town afternoon at Hu Xueyan's Former Residence and Chenghuang Pavilion.", zh: "半天空档可安排灵隐寺加龙井品茶，或去胡雪岩故居与城隍阁走老城下午。" }, { en: "Early trains back to Shanghai run late — no need to end a dinner early.", zh: "回上海的晚班车很晚，不必过早结束晚宴。" }], note: { en: "West Lake is free and open late — the easiest no-cost way to use spare hours.", zh: "西湖免费且开放到很晚，是利用碎片时间最省事的去处。" } },
-      vaca: { lede: { en: "West Lake, tea hills and willow-lined causeways make Hangzhou a restorative, unhurried retreat.", zh: "西湖、茶山与柳堤，让杭州成为 restorative 式的慢度假。" }, items: [{ en: "Stay by the lake and start the day with a slow walk rather than a schedule.", zh: "住湖边，用一段慢走而不是日程表开启一天。" }, { en: "Spend a morning in Longjing tea village — a tasting is cheap and memorable.", zh: "在龙井村花一个上午，品茶不贵却很值得。" }, { en: "Spend one slow day at Xixi Wetland, or leave an afternoon deliberately empty for the lake.", zh: "留一天慢逛西溪湿地，或特意留一个空白下午给西湖。" }], note: { en: "Avoid the lake at midday in summer; early morning is far better.", zh: "夏天避开正午的湖边，清晨体验好得多。" } },
-      tour: { lede: { en: "The classic Jiangnan landscape — lake, tea hills, ancient temples, old merchant houses and a wetland — all within easy reach.", zh: "经典江南景致——湖、茶山、古刹、巨商故居与湿地——都在近处。" }, items: [{ en: "Cycle the Su Causeway, then boat to the islands in West Lake.", zh: "骑车游苏堤，再坐船到西湖湖心岛。" }, { en: "Longjing tea village, Lingyin Temple and the Feilai Feng carvings.", zh: "龙井村、灵隐寺与飞来峰石刻。" }, { en: "Hu Xueyan's Former Residence and Chenghuang Pavilion above Hefang Street.", zh: "胡雪岩故居与河坊街上的城隍阁。" }, { en: "Xixi Wetland by electric boat and boardwalk west of the city.", zh: "城西西溪湿地，坐电动船与走栈道。" }], note: { en: "Lingyin Temple is free but needs an advance reservation; book at least a day ahead and consider a guide (get your guide).", zh: "灵隐寺免费但需提前预约，至少提前一天办理，并考虑请向导讲解。" } },
+    {
+     "en": "Pair a tower-top meeting with a client dinner: private rooms on the Bund or in Xintiandi work best for hosting.",
+     "zh": "高楼会议之后接客户晚宴：外滩或新天地的包间最适合招待。"
     },
-    "nanjing": {
-      biz: { lede: { en: "The provincial capital: government, universities and a growing tech scene, with solid business hotels near Xinjiekou.", zh: "江苏省会：政府、高校与成长中的科技产业，新街口一带商务酒店成熟。" }, items: [{ en: "Stay around Xinjiekou for central access, restaurants and metro links.", zh: "住新街口一带，居中、吃饭方便、通地铁。" }, { en: "Host a client dinner in the Confucius Temple area for history and atmosphere.", zh: "在夫子庙一带招待客户晚宴，有历史氛围。" }, { en: "Nanjing South connects by high-speed rail to Shanghai in about 1.5–2 hours.", zh: "南京南站高铁约 1.5–2 小时到上海。" }], note: { en: "Nanjing Museum is free but needs a reservation — plan client visits around it.", zh: "南京博物院免费但需预约，客户参观要提前安排。" } },
-      trip: { lede: { en: "A history-heavy city where a free afternoon is never wasted — most key sites are central.", zh: "历史厚重的城市，空闲下午绝不无聊——主要景点都在市中心。" }, items: [{ en: "Walk a section of the Ming city wall between meetings.", zh: "会议间隙走一段明城墙。" }, { en: "The Presidential Palace fills a compact one-to-two hour slot.", zh: "总统府用一两小时就能看完。" }, { en: "Evening at the Confucius Temple is an easy, scenic wind-down.", zh: "傍晚去夫子庙，轻松又有景。" }], note: { en: "The city is spread out — group nearby sights into the same free window.", zh: "城市较大，把相近景点放进同一个空档里。" } },
-      vaca: { lede: { en: "An ancient capital with river views and long historical walks — a calm, culturally rich break.", zh: "六朝古都，有河景与漫长的历史步道——安静且文化味浓的假期。" }, items: [{ en: "Stay by the Qinhuai River and take unhurried evening walks along the water.", zh: "住秦淮河畔，傍晚沿河慢走。" }, { en: "Spend a morning at Nanjing Museum rather than ticking off sites.", zh: "把上午留给南京博物院，而非赶景点。" }, { en: "A slow walk along Ming Xiaoling's Stone Elephant Road or the Sun Yat-sen Mausoleum grounds makes a gentle outing.", zh: "沿明孝陵石象路或中山陵园区慢慢走，是舒缓的半日游。" }], note: { en: "The mausoleum has many steps — go early, bring water and set a realistic pace.", zh: "中山陵台阶很多，早去、带水、量力而行。" } },
-      tour: { lede: { en: "Ming walls, imperial and republican mausoleums, a golden Buddhist palace and a lantern-lit river.", zh: "明城墙、明清与民国陵寝、金色佛顶宫与灯火秦淮。" }, items: [{ en: "Sun Yat-sen Mausoleum and Ming Xiaoling, then a stretch of city wall.", zh: "中山陵与明孝陵，再走一段城墙。" }, { en: "Nanjing Museum and the Presidential Palace.", zh: "南京博物院与总统府。" }, { en: "Niushou Mountain and the golden Foding Palace in Jiangning.", zh: "江宁牛首山与金色佛顶宫。" }, { en: "Confucius Temple and a night boat on the Qinhuai River.", zh: "夫子庙与秦淮河夜游船。" }], note: { en: "Nanjing Museum is free but requires a reservation; book the slot online.", zh: "南京博物院免费但需预约，请网上订时段。" } },
+    {
+     "en": "Hongqiao hub puts the airport and high-speed rail together — same-day client visits across the Yangtze Delta are realistic.",
+     "zh": "虹桥枢纽把机场与高铁连成一体，长三角当日往返拜访客户很现实。"
     },
-    "yangzhou": {
-      biz: { lede: { en: "A smaller canal city on the Grand Canal — suited to low-key business, team outings and hospitality.", zh: "大运河畔的中等城市，适合低调商务、团队活动与招待。" }, items: [{ en: "Stay near Slender West Lake or the old centre for a calm, walkable base.", zh: "住瘦西湖或老城中心，安静、宜步行。" }, { en: "A morning-tea meeting is a distinctive, relaxed way to host a client here.", zh: "用早茶会客，是当地独特又放松的招待方式。" }, { en: "Reach Nanjing or Shanghai by high-speed rail when a wider meeting is needed.", zh: "需要更大场合时，高铁可达南京或上海。" }], note: { en: "Teahouses fill before 8am — reserve if the meeting needs a quiet table.", zh: "茶社 8 点前就满座，若需安静座位请预订。" } },
-      trip: { lede: { en: "An easy add-on from Nanjing or Shanghai, with a morning-to-afternoon rhythm that fits a free day.", zh: "从南京或上海顺路可达，早到晚走的节奏正好填满一天空档。" }, items: [{ en: "Start with the famous morning tea — a local ritual worth waking early for.", zh: "从著名的早茶开始——值得早起的当地仪式。" }, { en: "Slender West Lake fills a relaxed two-to-three hour visit.", zh: "瘦西湖用两三小时悠闲逛完。" }, { en: "A canal-side evening stroll closes the day gently.", zh: "傍晚运河边散步，温柔收尾。" }], note: { en: "Slender West Lake is at its best in spring and autumn; summer is hot and exposed.", zh: "瘦西湖春秋最美；夏天炎热、遮阴少。" } },
-      vaca: { lede: { en: "Gardens, morning tea and slow canals make Yangzhou one of the most restful stops in East China.", zh: "园林、早茶与慢运河，让扬州成为华东最放松的站点之一。" }, items: [{ en: "Base near Slender West Lake and keep mornings for tea, not schedules.", zh: "住瘦西湖附近，把早晨留给早茶而非日程。" }, { en: "Choose Ge Garden or He Garden and linger over the rockeries.", zh: "在个园或何园慢慢看四季假山。" }, { en: "Take an evening canal walk — Yangzhou rewards doing very little, slowly.", zh: "傍晚运河散步——扬州适合慢慢地什么都不做。" }], note: { en: "Arrive at teahouses before 8am to skip the crowds.", zh: "茶社 8 点前到，可避开人潮。" } },
-      tour: { lede: { en: "A refined garden city: slim West Lake, seasonal rockeries and an old canal street.", zh: "精致园林城：瘦西湖、四季假山与古街。" }, items: [{ en: "Morning tea at a famous teahouse, then Slender West Lake and Daming Temple.", zh: "名茶社吃早茶，接着逛瘦西湖与大明寺。" }, { en: "Ge Garden and He Garden for garden design.", zh: "个园与何园看园林艺术。" }, { en: "Dongguan old street and a canal-side evening walk.", zh: "东关老街与傍晚运河散步。" }], note: { en: "The morning-tea ritual is part of the visit — go early and order dim sum, not just tea.", zh: "早茶本身就是体验——早去，点上点心而不只是茶。" } },
+    {
+     "en": "Market research: Yu Garden, Nanjing Road and Xintiandi show how premium retail and F&B brands localise for China.",
+     "zh": "市场考察：豫园、南京路与新天地，看零售与餐饮品牌如何做中国本土化。"
+    }
+   ],
+   "note": {
+    "en": "In exhibition season (such as CIIE) hotels fill up fast and rates jump — book two to three months ahead.",
+    "zh": "展会旺季（如进博会）酒店紧张且涨价，至少提前两三个月订。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "International-standard clinics, serviced apartments and mature city services make Shanghai the practical base for longer stays, milestone trips and wedding planning.",
+    "zh": "国际诊所、服务式公寓与成熟的城市配套，让上海成为长期停留、纪念之旅与婚礼筹备最省心的基地。"
+   },
+   "items": [
+    {
+     "en": "Photo shoots: the Bund at blue hour, Wukang Road and the plane-tree lanes of the former French concession.",
+     "zh": "旅拍：蓝调时刻的外滩、武康路与法租界梧桐街巷。"
     },
-    "wuzhen": {
-      biz: { lede: { en: "A water town with real conference credentials — the Wuzhen Summit puts it on the MICE map.", zh: "有真实会展实力的水乡——世界互联网大会让乌镇进入会展版图。" }, items: [{ en: "Conference facilities sit inside the scenic zones, so delegates can host and stay in one place.", zh: "会展设施就在景区内，与会者可在同一处开会与住宿。" }, { en: "Team dinners in old-house courtyards give a business event a memorable setting.", zh: "在老宅院落里安排团队晚宴，让商务活动更有记忆点。" }, { en: "Transfers from Hangzhou or Shanghai take roughly one to two hours by road.", zh: "从杭州或上海车程约一至两小时可达。" }], note: { en: "Confirm exactly which scenic zone your venue is in — West and East tickets are separate.", zh: "确认会场在哪个景区——西栅与东栅门票分开。" } },
-      trip: { lede: { en: "A one-to-two hour transfer from Hangzhou or Shanghai makes Wuzhen a workable overnight extension.", zh: "从杭州或上海车程一至两小时，乌镇适合作为一晚的出差延展。" }, items: [{ en: "Arrive late afternoon, check into the West Zone and use the evening for the lit canals.", zh: "傍晚抵达、入住西栅，把晚上交给灯火水巷。" }, { en: "Morning meetings can be held inside the scenic zone with little travel time.", zh: "早晨的会议可在景区内举行，几乎不花交通时间。" }, { en: "A dawn walk over the stone bridges is the quiet reward of staying overnight.", zh: "清晨走过石桥，是住一晚才有的安静回报。" }], note: { en: "Day trippers miss the best lit-up hours — an overnight stay is what makes it worthwhile.", zh: "当日往返会错过最美的亮灯时段，住一晚才值得。" } },
-      vaca: { lede: { en: "Whitewashed houses, stone bridges and night-lit canals make Wuzhen a truly atmospheric, slow retreat.", zh: "白墙黛瓦、石桥与夜色水巷，让乌镇成为氛围十足的慢度假地。" }, items: [{ en: "Sleep inside the West Scenic Zone for the best night atmosphere and quiet mornings.", zh: "住西栅景区内，夜景最好、清晨也安静。" }, { en: "Take the signature night boat through the lit canals.", zh: "坐招牌夜游船穿过灯火水巷。" }, { en: "Spend a slow morning on the bridges before the day crowds arrive.", zh: "在人潮到来前，把清晨慢慢交给石桥。" }], note: { en: "The West Zone ticket costs more but is worth it for atmosphere and restored scenery.", zh: "西栅门票较贵，但夜景与修复景观值得。" } },
-      tour: { lede: { en: "The best-known Jiangnan water town — canals, old workshops and dozens of stone bridges.", zh: "最知名的江南水乡——水巷、老作坊与数十座石桥。" }, items: [{ en: "West Scenic Zone for canals, old houses and night lighting.", zh: "西栅看水巷、老屋与夜景灯光。" }, { en: "Walk the stone bridges and visit a traditional workshop.", zh: "走过石桥、参观传统作坊。" }, { en: "East Scenic Zone for a quieter, more lived-in water town.", zh: "东栅看更安静、更具生活气的水乡。" }], note: { en: "West and East zones need separate tickets; staying in the West Zone is the better choice.", zh: "西栅东栅门票分开；住西栅是更好的选择。" } },
+    {
+     "en": "Anniversaries & weddings: Bund-view banquet halls, garden terraces and private riverside dining.",
+     "zh": "纪念日与婚礼：外滩景观宴会厅、花园露台与江边私宴。"
     },
-    "huangshan": {
-      biz: { lede: { en: "Not a corporate city, but a strong choice for incentive travel, team retreats and mountain-side meetings.", zh: "不是商务城市，却是奖励旅游、团队静修与山间会议的好选择。" }, items: [{ en: "Use summit or base hotels with meeting rooms for a small team offsite.", zh: "用山顶或山脚带会议室的酒店，办小型团队静修。" }, { en: "Pair a morning strategy session with an afternoon hike to build a memorable team trip.", zh: "上午做策略会议、下午徒步，构成有记忆点的团队行程。" }, { en: "Huangshan North station connects by high-speed rail to Hangzhou and Shanghai.", zh: "黄山北站高铁可连接杭州与上海。" }], note: { en: "Summit hotels are limited and sell out — secure rooms and meeting space well in advance.", zh: "山顶酒店有限且易满，房间与会议空间要很早锁定。" } },
-      trip: { lede: { en: "A high-speed rail trip to Huangshan North plus a bus to the mountain base — best with a full two days.", zh: "高铁到黄山北再转车到登山口，最好留足两天。" }, items: [{ en: "Take the cable car up to save time and energy on a tight schedule.", zh: "时间紧就坐索道上山，省时省力。" }, { en: "Hike the peak loop between two cable lines rather than a long ascent.", zh: "在两条索道之间走峰间环线，而非长距离登山。" }, { en: "Combine with Hongcun village at the foot of the mountain in a single trip.", zh: "同程顺访山脚的宏村古村。" }], note: { en: "Weather changes fast and rain is common — bring a raincoat, not an umbrella.", zh: "天气多变、常有雨，带雨衣而非雨伞。" } },
-      vaca: { lede: { en: "Granite peaks, a sea of clouds and hot springs make Huangshan a restorative nature retreat.", zh: "花岗岩群峰、云海与温泉，让黄山成为 restorative 式的自然度假。" }, items: [{ en: "Stay at the summit for sunrise over the clouds — the classic reward.", zh: "住山顶看云海日出——最经典的回报。" }, { en: "Soak in a hot spring at Tangkou after descending.", zh: "下山后在汤口泡温泉。" }, { en: "Build in a slow rest day at the base; the mountain deserves an unhurried pace.", zh: "在山脚留一个慢休息日，黄山值得不赶时间。" }], note: { en: "Book summit hotels far ahead; they sell out and are costly, but save the dawn climb.", zh: "山顶酒店要很早订；虽贵且易满，但省去凌晨登山。" } },
-      tour: { lede: { en: "China's most famous granite mountain: peaks, pines, cloud seas and an Hui village at its foot.", zh: "中国最著名的花岗岩名山：群峰、奇松、云海，山脚还有徽派古村。" }, items: [{ en: "Cable car up, Guest-Greeting Pine and the peak viewpoint loop.", zh: "索道上山、迎客松与群峰观景环线。" }, { en: "Sunrise over the sea of clouds if you stay at the summit.", zh: "住山顶可看云海日出。" }, { en: "Second cable line down, then hot spring or a rest in Tangkou.", zh: "第二条索道下山，再泡温泉或在汤口休息。" }], note: { en: "Trails are steep and weather is changeable — wear proper shoes and pack a raincoat.", zh: "山路陡峭、天气多变，穿合适的鞋并带雨衣。" } },
+    {
+     "en": "Extended stays & care: international clinics, long-stay serviced apartments and same-day rail links across the Delta.",
+     "zh": "长期停留与照护：国际诊所、长住服务式公寓，高铁当日通达长三角。"
+    }
+   ],
+   "note": {
+    "en": "Long-stay apartments need a registered address for residence registration — confirm with the landlord or hotel before booking.",
+    "zh": "长住公寓办理住宿登记需有合规地址，订房前先向房东或酒店确认。"
+   }
+  }
+ },
+ "suzhou": {
+  "travel": {
+   "lede": {
+    "en": "A city of classical gardens and canals, with a museum scene to match — the UNESCO sites are the draw.",
+    "zh": "古典园林与水巷之城，博物馆同样精彩——世界遗产是核心看点。"
+   },
+   "items": [
+    {
+     "en": "Humble Administrator's Garden early, then Suzhou Museum and Lion Grove Garden.",
+     "zh": "清早拙政园，接着苏州博物馆与狮子林。"
     },
-    "hongcun": {
-      biz: { lede: { en: "A UNESCO Hui-style village — not a corporate base, but a characterful setting for small creative or team gatherings.", zh: "世界遗产徽派古村——不是商务基地，却是小型创意或团队聚会的特色场地。" }, items: [{ en: "Convert an old house into a small meeting or workshop space for a team of a dozen.", zh: "把老宅改成十几人的小型会议或工作坊场地。" }, { en: "Combine a village gathering with a Huangshan-side team activity.", zh: "村中聚会可与黄山脚下的团队活动结合。" }, { en: "Access is via Huangshan North station, about an hour by road.", zh: "经黄山北站抵达，车程约一小时。" }], note: { en: "The village is a protected heritage site — check rules before any organised event.", zh: "古村为受保护遗产，办活动前请先确认规定。" } },
-      trip: { lede: { en: "An easy half-to-full-day add-on from Huangshan North station, about an hour away.", zh: "距黄山北站约一小时，是半日到一日的便捷加游。" }, items: [{ en: "Arrive in the afternoon, walk the moon pond and old lanes, and stay overnight.", zh: "下午抵达，逛月沼与古巷并住一晚。" }, { en: "Use the early morning for photography before tour groups arrive.", zh: "清晨在旅游团到来前拍照。" }, { en: "Optionally continue to Xidi village, then return to Huangshan station.", zh: "可顺访西递村，再返回黄山站。" }], note: { en: "The village ticket is valid for several days — useful if combining with Huangshan.", zh: "古村门票多日有效，与黄山同游很方便。" } },
-      vaca: { lede: { en: "White walls, black tiles and a crescent moon pond make Hongcun a quiet, picture-perfect retreat.", zh: "白墙黛瓦与月沼如画，让宏村成为安静宜人的慢度假。" }, items: [{ en: "Stay inside the village in a converted old house for quiet evenings and morning light.", zh: "住村内改造老宅，享受安静傍晚与清晨光线。" }, { en: "Sit by the moon pond at dusk with no agenda.", zh: "黄昏坐在月沼边，什么都不安排。" }, { en: "Keep the pace slow — the village is small and rewards lingering, not ticking off.", zh: "放慢节奏——村子不大，值得流连而非打卡。" }], note: { en: "Early morning and dusk are the best light and the quietest times.", zh: "清晨与黄昏光线最好、也最安静。" } },
-      tour: { lede: { en: "Three Hui villages: moon pond, bagua lanes, water streets and night fish lanterns.", zh: "三座徽派古村：月沼、八卦巷、水街与夜间鱼灯。" }, items: [{ en: "Hongcun's Moon Pond, South Lake and the old stone lanes.", zh: "宏村月沼、南湖与老石巷。" }, { en: "Chengkan's bagua lanes, Yongxing Lake and the nightly fish-lantern parade.", zh: "呈坎八卦巷、永兴湖与每晚鱼灯巡游。" }, { en: "Tangmo's water street, Seven Wells and the giant flying fish lantern.", zh: "唐模水街、七眼井与巨型鳌鱼灯。" }], note: { en: "Look for horse-head walls, carved beams and the village water channels as you walk; Chengkan is the safest bet for fish lanterns.", zh: "漫步时注意马头墙、雕花梁与村中水渠；想保证看到鱼灯，选每晚演出的呈坎最稳。" } },
+    {
+     "en": "Lingering Garden for rockeries and spatial design.",
+     "zh": "留园看假山与空间布局。"
     },
-  };
+    {
+     "en": "Walk Pingjiang Road and take a canal boat in the evening.",
+     "zh": "傍晚逛平江路并坐水巷游船。"
+    },
+    {
+     "en": "Stay inside the old town near Pingjiang Road and step out onto canals at dawn.",
+     "zh": "住平江路附近老城内，清晨出门就是水巷。"
+    }
+   ],
+   "note": {
+    "en": "Buy garden tickets online; entry is often timed and sells out on holidays.",
+    "zh": "园林票网上买，常分时段、节假日易售罄。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "A manufacturing and garden city on the Shanghai–Nanjing line; the SIP business district near Jinji Lake hosts many foreign firms.",
+    "zh": "沪宁线上的制造业与园林城市；金鸡湖畔的工业园区聚集大量外资企业。"
+   },
+   "items": [
+    {
+     "en": "Stay near Jinji Lake for modern business hotels and quick access to SIP offices.",
+     "zh": "住金鸡湖附近，现代商务酒店多、到园区公司快。"
+    },
+    {
+     "en": "Pair a factory or supplier visit with a formal dinner in a garden-side private room.",
+     "zh": "参观工厂或供应商之后，安排在园林旁包间正式晚宴。"
+    },
+    {
+     "en": "Shanghai Hongqiao is 25–30 minutes by rail — same-day meetings in both cities are easy.",
+     "zh": "高铁 25–30 分钟到上海虹桥，两城当日会议很方便。"
+    },
+    {
+     "en": "Supply chain: SIP manufacturing and biomedical clusters make supplier audits and factory visits efficient.",
+     "zh": "供应链：园区制造与生物医药集群，供应商审核与工厂参访效率高。"
+    }
+   ],
+   "note": {
+    "en": "Garden tickets are often timed; book online and arrive early if a visit is on the agenda.",
+    "zh": "园林票常分时段，若安排参观请网上订票并早到。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "Gardens, old canals and a quieter pace make Suzhou a favourite for wedding photography, anniversaries and restorative breaks.",
+    "zh": "园林、水巷与安静节奏，让苏州成为婚礼摄影、纪念日与康养慢假的热门选择。"
+   },
+   "items": [
+    {
+     "en": "Photo shoots: Humble Administrator's Garden at dawn, Pingjiang Road's stone bridges and a silk-qipao session.",
+     "zh": "旅拍：清晨拙政园、平江路石桥，再来一套丝绸旗袍写真。"
+    },
+    {
+     "en": "Weddings & anniversaries: a garden-side ceremony, a canal-side private dinner and a hand-rowed boat for two.",
+     "zh": "婚礼与纪念日：园林旁仪式、水巷私宴与双人手摇船。"
+    },
+    {
+     "en": "Wellness & slow stays: teahouse mornings, a quiet old-town guesthouse and 25-minute rail access to Shanghai's international clinics.",
+     "zh": "康养与慢住：茶馆清晨、老城安静客栈，25 分钟高铁可达上海国际医疗。"
+    }
+   ],
+   "note": {
+    "en": "Garden photography needs an advance ticket and an early slot — morning light and smaller crowds are both worth it.",
+    "zh": "园林旅拍要提前订票并选早场——光线好、人也少。"
+   }
+  }
+ },
+ "wuxi": {
+  "travel": {
+   "lede": {
+    "en": "Taihu views, a monumental Buddha and an old canal street cover Wuxi's essentials.",
+    "zh": "太湖风光、恢弘大佛与古运河街，覆盖无锡精华。"
+   },
+   "items": [
+    {
+     "en": "Morning at Turtle Head Park for Taihu views.",
+     "zh": "上午鼋头渚看太湖。"
+    },
+    {
+     "en": "Afternoon at the Lingshan Grand Buddha.",
+     "zh": "下午看灵山大佛。"
+    },
+    {
+     "en": "Evening on Nanchang Street by the old canal.",
+     "zh": "傍晚逛古运河边的南长街。"
+    },
+    {
+     "en": "Stay beside Taihu and wake to lake views instead of a city rush.",
+     "zh": "住太湖边，醒来就是湖景，不必赶城市节奏。"
+    }
+   ],
+   "note": {
+    "en": "Lingshan is a themed park some distance from the centre — transport and time need planning.",
+    "zh": "灵山是主题园区、离市区远，交通和时间都要规划。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "A lakeside manufacturing hub on the Shanghai–Nanjing line, known for industry and a growing convention scene.",
+    "zh": "沪宁线上的太湖制造重镇，工业基础雄厚、会展业成长中。"
+   },
+   "items": [
+    {
+     "en": "Stay in the city centre or beside Taihu for business hotels with lake views for clients.",
+     "zh": "住市中心或太湖边，商务酒店带湖景，适合招待客户。"
+    },
+    {
+     "en": "Combine a supplier visit with a Taihu-side dinner for a memorable client evening.",
+     "zh": "供应商拜访之后安排太湖边晚宴，招待效果更好。"
+    },
+    {
+     "en": "Wuxi Station sits on the main high-speed line — Shanghai and Nanjing are about an hour away.",
+     "zh": "无锡站在沪宁高铁主线上，到上海、南京约一小时。"
+    },
+    {
+     "en": "Supply chain: the Taihu industrial belt is strong in precision manufacturing, electronics and new energy.",
+     "zh": "供应链：太湖工业带在精密制造、电子与新能源领域集中。"
+    }
+   ],
+   "note": {
+    "en": "Lingshan is well outside the centre — allow a full half a day if it is on the schedule.",
+    "zh": "灵山离市区较远，若安排行程请预留整整半天。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "Taihu lake scenery and hot-spring resorts suit a low-key restorative break, though Wuxi works better as a short add-on than a long-stay base.",
+    "zh": "太湖风光与温泉度假适合低调的康养休整，但无锡更适合短停或顺访，而非长期驻地。"
+   },
+   "items": [
+    {
+     "en": "Wellness: lakefront resort hotels and hot springs around Taihu for a gentle two-day reset.",
+     "zh": "康养：太湖边度假酒店与温泉，适合两天的温和休整。"
+    },
+    {
+     "en": "Anniversaries: a Taihu sunset dinner followed by an evening boat on the old canal.",
+     "zh": "纪念日：太湖日落晚餐，加一段古运河夜游船。"
+    },
+    {
+     "en": "Photo shoots: Turtle Head Park's lakeside bridges and the spring cherry blossom season.",
+     "zh": "旅拍：鼋头渚湖畔石桥，以及春季樱花季。"
+    }
+   ],
+   "note": {
+    "en": "For extended stays or specialist medical care, base in Shanghai or Nanjing and visit Wuxi by high-speed rail.",
+    "zh": "长期停留或专科医疗更适合住上海、南京，再乘高铁顺访无锡。"
+   }
+  }
+ },
+ "changzhou": {
+  "travel": {
+   "lede": {
+    "en": "A canal city with a big temple, old lanes and a theme park for families.",
+    "zh": "运河城市，有大寺、老街，也有适合亲子的主题乐园。"
+   },
+   "items": [
+    {
+     "en": "Morning at Tianning Temple and the pagoda.",
+     "zh": "上午天宁寺与宝塔。"
+    },
+    {
+     "en": "Afternoon on Qingguo Lane old street.",
+     "zh": "下午青果巷老街。"
+    },
+    {
+     "en": "Evening walk along the Grand Canal.",
+     "zh": "傍晚逛古运河。"
+    },
+    {
+     "en": "China Dinosaur Park is a full-day family highlight — plan it as the anchor.",
+     "zh": "中华恐龙园是亲子一整天的重头戏，可作核心安排。"
+    }
+   ],
+   "note": {
+    "en": "The Grand Canal runs through the centre — an evening walk needs no ticket or planning.",
+    "zh": "大运河穿城而过，傍晚散步无需门票、也无需特别计划。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "A manufacturing city between Nanjing and Shanghai on the high-speed line, with industrial parks and a growing business base.",
+    "zh": "沪宁高铁之间的制造业城市，工业园区聚集、商务基础稳步增长。"
+   },
+   "items": [
+    {
+     "en": "Stay near the station or city centre for fast rail links and client access.",
+     "zh": "住车站或市中心附近，高铁与客户拜访都快。"
+    },
+    {
+     "en": "Combine an industrial-park visit with a dinner on Qingguo Lane's old street.",
+     "zh": "园区参观之后，安排在青果巷老街晚餐。"
+    },
+    {
+     "en": "Same-day meetings in both Nanjing and Shanghai are realistic from here.",
+     "zh": "从这里当天往返南京、上海开会都很现实。"
+    },
+    {
+     "en": "Supply chain: industrial parks here are a practical stop for equipment, components and new-energy suppliers.",
+     "zh": "供应链：园区适合考察设备、零部件与新能源供应商。"
+    }
+   ],
+   "note": {
+    "en": "Theme parks need a full separate day — do not mix them into a business schedule.",
+    "zh": "主题乐园需单独留一整天，不要塞进商务日程。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "Canal-side calm and a full-day family theme park make Changzhou a relaxed short milestone trip rather than a long-stay base.",
+    "zh": "运河边的安静与整日亲子乐园，让常州适合轻松的短期纪念之旅，而非长期驻地。"
+   },
+   "items": [
+    {
+     "en": "Family milestone: China Dinosaur Park for a full day of rides, built around a birthday or family anniversary.",
+     "zh": "家庭纪念：中华恐龙园玩满一整天，适合生日或家庭纪念。"
+    },
+    {
+     "en": "Photo shoots: Qingguo Lane's white walls and the Grand Canal bridges at dusk.",
+     "zh": "旅拍：青果巷白墙与傍晚的大运河石桥。"
+    },
+    {
+     "en": "Slow break: a quiet canal-side hotel and an unhurried morning at Tianning Temple.",
+     "zh": "慢休整：运河边安静酒店，天宁寺从容过一个上午。"
+    }
+   ],
+   "note": {
+    "en": "Changzhou works best as a one-to-two night break from Shanghai or Nanjing; longer stays are better based in those hubs.",
+    "zh": "常州适合从上海或南京出发住一两晚；更久的停留建议以上海、南京为基地。"
+   }
+  }
+ },
+ "hangzhou": {
+  "travel": {
+   "lede": {
+    "en": "The classic Jiangnan landscape — lake, tea hills, ancient temples, old merchant houses and a wetland — all within easy reach.",
+    "zh": "经典江南景致——湖、茶山、古刹、巨商故居与湿地——都在近处。"
+   },
+   "items": [
+    {
+     "en": "Cycle the Su Causeway, then boat to the islands in West Lake.",
+     "zh": "骑车游苏堤，再坐船到西湖湖心岛。"
+    },
+    {
+     "en": "Longjing tea village, Lingyin Temple and the Feilai Feng carvings.",
+     "zh": "龙井村、灵隐寺与飞来峰石刻。"
+    },
+    {
+     "en": "Hu Xueyan's Former Residence and Chenghuang Pavilion above Hefang Street.",
+     "zh": "胡雪岩故居与河坊街上的城隍阁。"
+    },
+    {
+     "en": "Xixi Wetland by electric boat and boardwalk west of the city.",
+     "zh": "城西西溪湿地，坐电动船与走栈道。"
+    },
+    {
+     "en": "Stay by the lake and start the day with a slow walk rather than a schedule.",
+     "zh": "住湖边，用一段慢走而不是日程表开启一天。"
+    }
+   ],
+   "note": {
+    "en": "Lingyin Temple is free but needs an advance reservation; book at least a day ahead and consider a guide (get your guide).",
+    "zh": "灵隐寺免费但需提前预约，至少提前一天办理，并考虑请向导讲解。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "A digital-economy and e-commerce hub with strong conference facilities, one hour from Shanghai.",
+    "zh": "数字经济与电商重镇，会展设施完善，距上海一小时高铁。"
+   },
+   "items": [
+    {
+     "en": "Stay near Wulin or the lake for conference venues, business hotels and client dinners.",
+     "zh": "住武林或西湖附近，会展场地、商务酒店与客户晚宴都方便。"
+    },
+    {
+     "en": "Pair a meeting with a refined lake-view dinner to impress visiting clients.",
+     "zh": "会议之后安排湖景精致晚宴，招待来访客户很得体。"
+    },
+    {
+     "en": "Hangzhou East links by high-speed rail to Shanghai in about an hour for same-day commuting.",
+     "zh": "杭州东站高铁约一小时到上海，当日通勤可行。"
+    },
+    {
+     "en": "Market & digital: e-commerce, livestream commerce and digital-payment operators are headquartered here.",
+     "zh": "市场与数字：电商、直播与移动支付企业总部集中，适合数字渠道考察。"
+    }
+   ],
+   "note": {
+    "en": "Conference and hotel demand peaks during major expos — reserve early.",
+    "zh": "大型展会期间会场与酒店紧张，请尽早预订。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "West Lake, tea hills and Xixi Wetland make Hangzhou one of East China's strongest bases for photo shoots, weddings, wellness and extended stays.",
+    "zh": "西湖、茶山与西溪湿地，让杭州成为华东最适合旅拍、婚礼、康养与长期停留的城市之一。"
+   },
+   "items": [
+    {
+     "en": "Photo shoots: Su Causeway at sunrise, Longjing tea terraces, Hu Xueyan's Former Residence and Xixi Wetland.",
+     "zh": "旅拍：清晨苏堤、龙井茶田、胡雪岩故居与西溪湿地。"
+    },
+    {
+     "en": "Weddings & anniversaries: lakeside ceremony venues, tea-hill banquets and a private boat on West Lake.",
+     "zh": "婚礼与纪念日：湖畔仪式场地、茶山宴会与西湖私船。"
+    },
+    {
+     "en": "Wellness & long stays: tea-country guesthouses, Xixi wetland retreats and a one-hour rail link to Shanghai for specialist care.",
+     "zh": "康养与长住：茶乡民宿、西溪湿地静修，高铁一小时到上海享专科医疗。"
+    }
+   ],
+   "note": {
+    "en": "West Lake is most photogenic at sunrise and blue hour; book lakeside wedding venues several months ahead.",
+    "zh": "西湖最美光线在日出与蓝调时刻；湖畔婚礼场地建议提前数月预订。"
+   }
+  }
+ },
+ "nanjing": {
+  "travel": {
+   "lede": {
+    "en": "Ming walls, imperial and republican mausoleums, a golden Buddhist palace and a lantern-lit river.",
+    "zh": "明城墙、明清与民国陵寝、金色佛顶宫与灯火秦淮。"
+   },
+   "items": [
+    {
+     "en": "Sun Yat-sen Mausoleum and Ming Xiaoling, then a stretch of city wall.",
+     "zh": "中山陵与明孝陵，再走一段城墙。"
+    },
+    {
+     "en": "Nanjing Museum and the Presidential Palace.",
+     "zh": "南京博物院与总统府。"
+    },
+    {
+     "en": "Niushou Mountain and the golden Foding Palace in Jiangning.",
+     "zh": "江宁牛首山与金色佛顶宫。"
+    },
+    {
+     "en": "Confucius Temple and a night boat on the Qinhuai River.",
+     "zh": "夫子庙与秦淮河夜游船。"
+    },
+    {
+     "en": "Stay by the Qinhuai River and take unhurried evening walks along the water.",
+     "zh": "住秦淮河畔，傍晚沿河慢走。"
+    }
+   ],
+   "note": {
+    "en": "Nanjing Museum is free but requires a reservation; book the slot online.",
+    "zh": "南京博物院免费但需预约，请网上订时段。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "The provincial capital: government, universities and a growing tech scene, with solid business hotels near Xinjiekou.",
+    "zh": "江苏省会：政府、高校与成长中的科技产业，新街口一带商务酒店成熟。"
+   },
+   "items": [
+    {
+     "en": "Stay around Xinjiekou for central access, restaurants and metro links.",
+     "zh": "住新街口一带，居中、吃饭方便、通地铁。"
+    },
+    {
+     "en": "Host a client dinner in the Confucius Temple area for history and atmosphere.",
+     "zh": "在夫子庙一带招待客户晚宴，有历史氛围。"
+    },
+    {
+     "en": "Nanjing South connects by high-speed rail to Shanghai in about 1.5–2 hours.",
+     "zh": "南京南站高铁约 1.5–2 小时到上海。"
+    },
+    {
+     "en": "Company & institutional visits: universities, research institutes and the tech sector around Xinjiekou and Jiangning.",
+     "zh": "企业与机构参访：高校、科研院所与江宁、新街口一带的科技产业。"
+    }
+   ],
+   "note": {
+    "en": "Nanjing Museum is free but needs a reservation — plan client visits around it.",
+    "zh": "南京博物院免费但需预约，客户参观要提前安排。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "Imperial architecture, tree-lined avenues and a calm river make Nanjing a meaningful setting for commemorative trips and editorial photography.",
+    "zh": "帝陵古迹、梧桐大道与安静河水，让南京成为纪念之旅与纪实旅拍的厚重背景。"
+   },
+   "items": [
+    {
+     "en": "Photo shoots: Ming Xiaoling's Stone Elephant Road in autumn, the Ming city wall and Niushou Mountain's golden Foding Palace.",
+     "zh": "旅拍：秋日明孝陵石象路、明城墙与牛首山金色佛顶宫。"
+    },
+    {
+     "en": "Anniversaries & milestones: a Qinhuai River night boat and a private dinner near the Presidential Palace.",
+     "zh": "纪念日与人生节点：秦淮夜游船，加总统府附近私宴。"
+    },
+    {
+     "en": "Extended stays & care: university-city apartments, major public hospitals and a 1.5–2 hour rail link to Shanghai.",
+     "zh": "长住与照护：高校区公寓、大型公立医院，高铁 1.5–2 小时直达上海。"
+    }
+   ],
+   "note": {
+    "en": "Stone Elephant Road is at its best in late autumn — allow a full morning rather than rushing between sites.",
+    "zh": "石象路深秋最美，建议留足一整个上午，不要赶场。"
+   }
+  }
+ },
+ "yangzhou": {
+  "travel": {
+   "lede": {
+    "en": "A refined garden city: slim West Lake, seasonal rockeries and an old canal street.",
+    "zh": "精致园林城：瘦西湖、四季假山与古街。"
+   },
+   "items": [
+    {
+     "en": "Morning tea at a famous teahouse, then Slender West Lake and Daming Temple.",
+     "zh": "名茶社吃早茶，接着逛瘦西湖与大明寺。"
+    },
+    {
+     "en": "Ge Garden and He Garden for garden design.",
+     "zh": "个园与何园看园林艺术。"
+    },
+    {
+     "en": "Dongguan old street and a canal-side evening walk.",
+     "zh": "东关老街与傍晚运河散步。"
+    },
+    {
+     "en": "Base near Slender West Lake and keep mornings for tea, not schedules.",
+     "zh": "住瘦西湖附近，把早晨留给早茶而非日程。"
+    }
+   ],
+   "note": {
+    "en": "The morning-tea ritual is part of the visit — go early and order dim sum, not just tea.",
+    "zh": "早茶本身就是体验——早去，点上点心而不只是茶。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "A smaller canal city on the Grand Canal — suited to low-key business, team outings and hospitality.",
+    "zh": "大运河畔的中等城市，适合低调商务、团队活动与招待。"
+   },
+   "items": [
+    {
+     "en": "Stay near Slender West Lake or the old centre for a calm, walkable base.",
+     "zh": "住瘦西湖或老城中心，安静、宜步行。"
+    },
+    {
+     "en": "A morning-tea meeting is a distinctive, relaxed way to host a client here.",
+     "zh": "用早茶会客，是当地独特又放松的招待方式。"
+    },
+    {
+     "en": "Reach Nanjing or Shanghai by high-speed rail when a wider meeting is needed.",
+     "zh": "需要更大场合时，高铁可达南京或上海。"
+    },
+    {
+     "en": "Low-key hospitality and team outings; for a wider supplier network continue to Nanjing or Shanghai.",
+     "zh": "适合低调招待与团队活动；大型供应商网络请转往南京或上海。"
+    }
+   ],
+   "note": {
+    "en": "Teahouses fill before 8am — reserve if the meeting needs a quiet table.",
+    "zh": "茶社 8 点前就满座，若需安静座位请预订。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "Morning tea, gardens and slow canals make Yangzhou a gentle choice for restorative care, anniversaries and unhurried longer stays.",
+    "zh": "早茶、园林与慢运河，让扬州成为康养照护、纪念日与从容长住的温柔之选。"
+   },
+   "items": [
+    {
+     "en": "Wellness & slow living: morning tea before 8am, Ge Garden rockeries and long canal-side evenings.",
+     "zh": "康养与慢生活：8 点前吃早茶、个园看假山、傍晚沿运河慢走。"
+    },
+    {
+     "en": "Anniversaries: a private garden dinner and a hand-rowed boat on Slender West Lake.",
+     "zh": "纪念日：园林私宴与瘦西湖手摇船。"
+    },
+    {
+     "en": "Photo shoots: Slender West Lake's willow bridges and Dongguan old street in soft morning light.",
+     "zh": "旅拍：晨光里的瘦西湖柳桥与东关老街。"
+    }
+   ],
+   "note": {
+    "en": "Yangzhou has no international-level specialist hospital cluster; travel to Shanghai or Nanjing for major medical care.",
+    "zh": "扬州缺少国际级专科医疗集群，重大医疗需求请转往上海或南京。"
+   }
+  }
+ },
+ "wuzhen": {
+  "travel": {
+   "lede": {
+    "en": "The best-known Jiangnan water town — canals, old workshops and dozens of stone bridges.",
+    "zh": "最知名的江南水乡——水巷、老作坊与数十座石桥。"
+   },
+   "items": [
+    {
+     "en": "West Scenic Zone for canals, old houses and night lighting.",
+     "zh": "西栅看水巷、老屋与夜景灯光。"
+    },
+    {
+     "en": "Walk the stone bridges and visit a traditional workshop.",
+     "zh": "走过石桥、参观传统作坊。"
+    },
+    {
+     "en": "East Scenic Zone for a quieter, more lived-in water town.",
+     "zh": "东栅看更安静、更具生活气的水乡。"
+    },
+    {
+     "en": "Sleep inside the West Scenic Zone for the best night atmosphere and quiet mornings.",
+     "zh": "住西栅景区内，夜景最好、清晨也安静。"
+    }
+   ],
+   "note": {
+    "en": "West and East zones need separate tickets; staying in the West Zone is the better choice.",
+    "zh": "西栅东栅门票分开；住西栅是更好的选择。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "A water town with real conference credentials — the Wuzhen Summit puts it on the MICE map.",
+    "zh": "有真实会展实力的水乡——世界互联网大会让乌镇进入会展版图。"
+   },
+   "items": [
+    {
+     "en": "Conference facilities sit inside the scenic zones, so delegates can host and stay in one place.",
+     "zh": "会展设施就在景区内，与会者可在同一处开会与住宿。"
+    },
+    {
+     "en": "Team dinners in old-house courtyards give a business event a memorable setting.",
+     "zh": "在老宅院落里安排团队晚宴，让商务活动更有记忆点。"
+    },
+    {
+     "en": "Transfers from Hangzhou or Shanghai take roughly one to two hours by road.",
+     "zh": "从杭州或上海车程约一至两小时可达。"
+    },
+    {
+     "en": "Company offsites: conference venues inside the scenic zones suit leadership retreats and summit-style events.",
+     "zh": "企业活动：景区内会场适合管理层静修与峰会式活动。"
+    }
+   ],
+   "note": {
+    "en": "Confirm exactly which scenic zone your venue is in — West and East tickets are separate.",
+    "zh": "确认会场在哪个景区——西栅与东栅门票分开。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "Lit canals, stone bridges and restored old houses make Wuzhen one of East China’s most atmospheric settings for weddings, anniversaries and photography.",
+    "zh": "灯火水巷、石桥与修复老宅，让乌镇成为华东最具氛围感的婚礼、纪念日与旅拍目的地。"
+   },
+   "items": [
+    {
+     "en": "Photo shoots: West Zone's stone bridges at dawn, mist over the canals and lantern-lit alleys at night.",
+     "zh": "旅拍：清晨西栅石桥、水巷薄雾与夜里灯笼巷。"
+    },
+    {
+     "en": "Weddings & anniversaries: an old-house courtyard ceremony, a private night boat and a quiet breakfast over the water.",
+     "zh": "婚礼与纪念日：老宅院落仪式、包船夜游与水边安静早餐。"
+    },
+    {
+     "en": "Extended stays: stay inside the West Zone to slow down for several days, with Hangzhou or Shanghai one to two hours away by road.",
+     "zh": "长期停留：住西栅内慢住数日，车程一至两小时可达杭州或上海。"
+    }
+   ],
+   "note": {
+    "en": "West Zone accommodation is pricier but includes the night atmosphere; confirm venue rules early for any wedding event.",
+    "zh": "西栅住宿更贵但含夜景氛围；办婚礼活动请尽早确认场地规定。"
+   }
+  }
+ },
+ "huangshan": {
+  "travel": {
+   "lede": {
+    "en": "China's most famous granite mountain: peaks, pines, cloud seas and an Hui village at its foot.",
+    "zh": "中国最著名的花岗岩名山：群峰、奇松、云海，山脚还有徽派古村。"
+   },
+   "items": [
+    {
+     "en": "Cable car up, Guest-Greeting Pine and the peak viewpoint loop.",
+     "zh": "索道上山、迎客松与群峰观景环线。"
+    },
+    {
+     "en": "Sunrise over the sea of clouds if you stay at the summit.",
+     "zh": "住山顶可看云海日出。"
+    },
+    {
+     "en": "Second cable line down, then hot spring or a rest in Tangkou.",
+     "zh": "第二条索道下山，再泡温泉或在汤口休息。"
+    },
+    {
+     "en": "Stay at the summit for sunrise over the clouds — the classic reward.",
+     "zh": "住山顶看云海日出——最经典的回报。"
+    }
+   ],
+   "note": {
+    "en": "Trails are steep and weather is changeable — wear proper shoes and pack a raincoat.",
+    "zh": "山路陡峭、天气多变，穿合适的鞋并带雨衣。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "Not a corporate city, but a strong choice for incentive travel, team retreats and mountain-side meetings.",
+    "zh": "不是商务城市，却是奖励旅游、团队静修与山间会议的好选择。"
+   },
+   "items": [
+    {
+     "en": "Use summit or base hotels with meeting rooms for a small team offsite.",
+     "zh": "用山顶或山脚带会议室的酒店，办小型团队静修。"
+    },
+    {
+     "en": "Pair a morning strategy session with an afternoon hike to build a memorable team trip.",
+     "zh": "上午做策略会议、下午徒步，构成有记忆点的团队行程。"
+    },
+    {
+     "en": "Huangshan North station connects by high-speed rail to Hangzhou and Shanghai.",
+     "zh": "黄山北站高铁可连接杭州与上海。"
+    },
+    {
+     "en": "Incentive & team offsites: mountain hotels with meeting rooms combine strategy sessions with a team hike.",
+     "zh": "奖励旅游与团队静修：山间带会议室的酒店，可把策略会与徒步结合。"
+    }
+   ],
+   "note": {
+    "en": "Summit hotels are limited and sell out — secure rooms and meeting space well in advance.",
+    "zh": "山顶酒店有限且易满，房间与会议空间要很早锁定。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "Cloud seas, granite peaks and mountain hot springs make Huangshan a dramatic setting for photography, milestone trips and restorative mountain stays.",
+    "zh": "云海、花岗岩群峰与山间温泉，让黄山成为旅拍、人生纪念与康养山居的戏剧性舞台。"
+   },
+   "items": [
+    {
+     "en": "Photo shoots: sunrise over the cloud sea from a summit hotel, Guest-Greeting Pine and the ridge viewpoint loops.",
+     "zh": "旅拍：山顶酒店看云海日出、迎客松与山脊观景环线。"
+    },
+    {
+     "en": "Anniversaries & weddings: a summit sunrise vow, or a hot-spring retreat at Tangkou after descending.",
+     "zh": "纪念日与婚礼：山顶日出誓约，或下山后在汤口泡温泉静修。"
+    },
+    {
+     "en": "Wellness & extended stays: a slow rest week at the mountain base, with cool summer air and Hui village walks.",
+     "zh": "康养与长住：山脚慢住一周，夏季凉爽、可散步到徽派古村。"
+    }
+   ],
+   "note": {
+    "en": "Summit rooms are limited and costly — reserve months ahead for sunrise dates and check the weather before committing.",
+    "zh": "山顶房间少且贵，看日出的日期要提前数月订，并先确认天气。"
+   }
+  }
+ },
+ "hongcun": {
+  "travel": {
+   "lede": {
+    "en": "Three Hui villages: moon pond, bagua lanes, water streets and night fish lanterns.",
+    "zh": "三座徽派古村：月沼、八卦巷、水街与夜间鱼灯。"
+   },
+   "items": [
+    {
+     "en": "Hongcun's Moon Pond, South Lake and the old stone lanes.",
+     "zh": "宏村月沼、南湖与老石巷。"
+    },
+    {
+     "en": "Chengkan's bagua lanes, Yongxing Lake and the nightly fish-lantern parade.",
+     "zh": "呈坎八卦巷、永兴湖与每晚鱼灯巡游。"
+    },
+    {
+     "en": "Tangmo's water street, Seven Wells and the giant flying fish lantern.",
+     "zh": "唐模水街、七眼井与巨型鳌鱼灯。"
+    },
+    {
+     "en": "Stay inside the village in a converted old house for quiet evenings and morning light.",
+     "zh": "住村内改造老宅，享受安静傍晚与清晨光线。"
+    }
+   ],
+   "note": {
+    "en": "Look for horse-head walls, carved beams and the village water channels as you walk; Chengkan is the safest bet for fish lanterns.",
+    "zh": "漫步时注意马头墙、雕花梁与村中水渠；想保证看到鱼灯，选每晚演出的呈坎最稳。"
+   }
+  },
+  "business": {
+   "lede": {
+    "en": "A UNESCO Hui-style village — not a corporate base, but a characterful setting for small creative or team gatherings.",
+    "zh": "世界遗产徽派古村——不是商务基地，却是小型创意或团队聚会的特色场地。"
+   },
+   "items": [
+    {
+     "en": "Convert an old house into a small meeting or workshop space for a team of a dozen.",
+     "zh": "把老宅改成十几人的小型会议或工作坊场地。"
+    },
+    {
+     "en": "Combine a village gathering with a Huangshan-side team activity.",
+     "zh": "村中聚会可与黄山脚下的团队活动结合。"
+    },
+    {
+     "en": "Access is via Huangshan North station, about an hour by road.",
+     "zh": "经黄山北站抵达，车程约一小时。"
+    },
+    {
+     "en": "Creative gatherings: an old-house workshop for a small team; check heritage rules before any organised event.",
+     "zh": "创意聚会：老宅工作坊适合小团队；办活动前先确认遗产保护规定。"
+    }
+   ],
+   "note": {
+    "en": "The village is a protected heritage site — check rules before any organised event.",
+    "zh": "古村为受保护遗产，办活动前请先确认规定。"
+   }
+  },
+  "special": {
+   "lede": {
+    "en": "White walls, black tiles, the Moon Pond and night fish lanterns make Hongcun a quiet base for heritage photography, creative stays and slow village living.",
+    "zh": "白墙黛瓦、月沼与夜间鱼灯，让宏村成为古村旅拍、创作驻留与慢住生活的安静基地。"
+   },
+   "items": [
+    {
+     "en": "Photo shoots: Moon Pond reflections at dawn, South Lake's stone arches and horse-head walls at dusk.",
+     "zh": "旅拍：清晨月沼倒影、南湖石拱与黄昏马头墙。"
+    },
+    {
+     "en": "Anniversaries: a candlelit dinner in a converted Hui old house and the Chengkan nightly fish-lantern parade.",
+     "zh": "纪念日：改造徽派老宅里的烛光晚餐，加呈坎每晚鱼灯巡游。"
+    },
+    {
+     "en": "Extended stays: village guesthouses for a week or more of painting, writing or slow living, with Huangshan North an hour away.",
+     "zh": "长期停留：住村内客栈，画一周、写一段或纯粹慢住，距黄山北站约一小时。"
+    }
+   ],
+   "note": {
+    "en": "The village is a protected heritage site — respect residents' privacy when photographing interiors and narrow lanes.",
+    "zh": "古村为受保护遗产，拍室内与窄巷时请尊重村民隐私。"
+   }
+  }
+ }
+};
 
   var root = 'city-root';
-  var activeMode = 'biz';
+  var activeMode = 'travel';
   try {
     var savedMode = localStorage.getItem('jg-mode') || '';
     if (MODE_ORDER.indexOf(savedMode) >= 0) activeMode = savedMode;
@@ -392,9 +1174,9 @@
       '<div class="city-plan reveal">' + plan + '</div></div></section>' +
 
       '<section class="section mode-section"><div class="container"><div class="section-head reveal"><div>' +
-      '<span class="num">04 / ' + (zh ? '玩法方向' : 'WAYS TO PLAY') + '</span>' +
-      '<h2>' + (zh ? '按出行目的，这样玩这座城' : 'Four ways to play this city') + '</h2></div>' +
-      '<p>' + (zh ? '同一座城，目的不同，重点也不同。选一个最贴合你此行的方向。' : 'Same city, different purpose, different priorities. Pick the lens that fits your trip.') + '</p></div>' +
+      '<span class="num">04 / ' + (zh ? '按出行目的' : 'WAYS TO TRAVEL') + '</span>' +
+      '<h2>' + (zh ? '按出行目的，这样玩这座城' : 'Three ways to travel this city') + '</h2></div>' +
+      '<p>' + (zh ? '同一座城，目的不同，重点也不同。选一个最贴合你此行的方向。' : 'Same city, different purpose, different priorities. Pick the purpose that fits your trip.') + '</p></div>' +
       '<div class="mode-tabs reveal">' + modeTabs + '</div>' +
       '<div class="mode-body reveal">' + modePanels + '</div></div></section>' +
 

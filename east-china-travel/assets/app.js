@@ -89,8 +89,35 @@
     main.appendChild(box);
   }
 
-  applyLanguage(savedLang);
+  /* ---------- floating WhatsApp contact button (visible on every page) ---------- */
+  function injectWaFloat() {
+    if (document.getElementById('wa-float')) return;
+    var waUrl = 'https://wa.me/15550000000?text=Hi!%20I%27d%20like%20a%20custom%20itinerary%20and%20quote%20for%20East%20China.';
+    var icon = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.5 1.8 6.4L3 29l7.3-2.2c1.8 1 3.8 1.5 5.7 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.3 1.3 1.3-4.2-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C5.7 9.7 10.3 5.2 16 5.2c2.7 0 5.3 1.1 7.2 3 1.9 1.9 3 4.5 3 7.2 0 5.7-4.6 10.4-10.2 10.4zm5.7-7.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.3z"/></svg>';
+    var box = document.createElement('div');
+    box.id = 'wa-float';
+    box.className = 'wa-float';
+    box.innerHTML =
+      '<div class="wa-float-card">' +
+      '<button type="button" class="wa-float-close" aria-label="Close">×</button>' +
+      '<div class="wa-float-kicker">TAILOR-MADE TRAVEL</div>' +
+      '<div class="wa-float-title" data-cn="定制你的华东行程">Plan your East China trip</div>' +
+      '<p class="wa-float-text" data-cn="通过 WhatsApp 联系我们，获取专属行程方案与报价。">Message us on WhatsApp for a tailor-made itinerary and quote.</p>' +
+      '<a class="wa-float-cta" href="' + waUrl + '" target="_blank" rel="noopener"><span data-cn="在 WhatsApp 上联系我们">Chat with us on WhatsApp</span></a>' +
+      '</div>' +
+      '<button type="button" class="wa-float-btn" aria-label="WhatsApp">' + icon +
+      '<span data-cn="WhatsApp 咨询">WhatsApp</span></button>';
+    document.body.appendChild(box);
+    var btn = box.querySelector('.wa-float-btn');
+    var close = box.querySelector('.wa-float-close');
+    btn.addEventListener('click', function () { box.classList.toggle('open'); });
+    close.addEventListener('click', function () { box.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
+  }
+
   injectPriceDisclaimer();
+  injectWaFloat();
+  applyLanguage(savedLang);
 
   document.querySelectorAll('.lang-switch button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -522,98 +549,105 @@
   window.CG.isZh = isZh;
 })();
 
-/* ===== destination travel-style filter (destinations.html only) ===== */
+/* ===== destination travel-purpose filter (destinations.html only) ===== */
 (function () {
   'use strict';
 
   function B(en, zh) { return { en: en, zh: zh }; }
   function zh() { return !!(window.CG && window.CG.isZh && window.CG.isZh()); }
+  function txt(b) { return zh() ? b.zh : b.en; }
 
-  var MODES = {
-    biz: B('Business', '商务'),
-    trip: B('Bleisure', '差旅'),
-    vaca: B('Vacation', '度假'),
-    tour: B('Discovery', '旅行')
+  var ORDER = ['travel', 'business', 'special'];
+  var PURPOSES = {
+    travel: {
+      title: B('Travel', '旅行'),
+      items: B('Culture & heritage · Family travel · Food · City life · Nature & outdoors', '文化旅行 · 家庭旅行 · 美食 · 城市生活 · 自然体验'),
+      intro: B('Gardens, tea hills, old lanes, markets and mountains — the classic reasons to come, at an easy high-speed-rail pace.', '园林、茶山、老巷、集市与山水——最经典的来华理由，用高铁串成从容的节奏。')
+    },
+    business: {
+      title: B('Business', '商务'),
+      items: B('Business visits · Company & factory tours · Market research · Supply chain & trade', '商务访问 · 企业参访 · 市场考察 · 供应链和贸易相关行程'),
+      intro: B('Established business hotels, exhibition venues and supplier access along the Shanghai–Nanjing–Hangzhou corridor.', '沪宁杭走廊上成熟的商务酒店、会展场地与供应链资源，适合高效拜访与考察。')
+    },
+    special: {
+      title: B('Special Trips', '特殊行程'),
+      items: B('Photo shoots · Anniversaries · Wedding trips · Wellness & care · Extended stays', '旅拍 · 纪念日 · 婚礼相关旅行 · 康养照护 · 长期停留'),
+      intro: B('Purpose-built China stays for photography, milestones, restorative care or a longer chapter living here.', '为旅拍、人生纪念、康养照护或长期停留而设计的中国之行，节奏由你决定。')
+    }
   };
 
-  // Curated fit: which cities genuinely suit each purpose (not every city in every mode).
   var FIT = {
-    shanghai: 'biz trip tour',
-    suzhou: 'biz vaca tour',
-    wuxi: 'trip vaca tour',
-    changzhou: 'trip vaca',
-    hangzhou: 'biz trip vaca tour',
-    nanjing: 'biz trip tour',
-    yangzhou: 'vaca tour',
-    wuzhen: 'biz vaca tour',
-    huangshan: 'biz trip vaca tour',
-    hongcun: 'trip vaca tour'
+    shanghai: 'travel business special',
+    suzhou: 'travel business special',
+    wuxi: 'travel business',
+    changzhou: 'travel business',
+    hangzhou: 'travel business special',
+    nanjing: 'travel business special',
+    yangzhou: 'travel special',
+    wuzhen: 'travel business special',
+    huangshan: 'travel special',
+    hongcun: 'travel special'
   };
 
-  // The three strongest matches are ranked first and marked when a mode is selected.
   var TOP = {
-    biz: ['shanghai', 'suzhou', 'hangzhou'],
-    trip: ['shanghai', 'hangzhou', 'nanjing'],
-    vaca: ['hangzhou', 'suzhou', 'wuzhen'],
-    tour: ['shanghai', 'hangzhou', 'nanjing']
+    travel: ['hangzhou', 'suzhou', 'shanghai'],
+    business: ['shanghai', 'suzhou', 'hangzhou'],
+    special: ['hangzhou', 'wuzhen', 'huangshan']
   };
 
   var WHY = {
     shanghai: {
-      biz: B('Two airports, four rail hubs, Lujiazui and Jing’an meeting rooms — the easiest business base in East China.', '两大机场、四座高铁站，陆家嘴与静安会议室齐备——华东最方便的商务基地。'),
-      trip: B('Half a day on the Bund, or a 25-minute rail hop to Suzhou between meetings.', '会议间隙半天逛外滩，或花 25 分钟高铁去苏州。'),
-      tour: B('Yu Garden, Wukang Road and the Bund — old and new China in one walkable city.', '豫园、武康路、外滩——一座城里看完新旧中国。')
+      travel: B('Two airports, the Bund, Wukang Road and world-class dining — the easiest start.', '两大机场、外滩、武康路与顶级餐饮，最省心的第一站。'),
+      business: B('Lujiazui, Jing’an, two airports and four rail hubs — the business capital.', '陆家嘴、静安、两大机场与四座高铁站——华东商务中枢。'),
+      special: B('International hospitals, long-stay serviced apartments and wedding venues.', '国际医疗、长住服务式公寓与婚礼场地资源齐备。')
     },
     suzhou: {
-      biz: B('Jinji Lake business hotels and a 25-minute rail link to Shanghai’s Hongqiao hub.', '金鸡湖商务酒店，25 分钟高铁直达上海虹桥。'),
-      vaca: B('Stay inside the old town, linger in one garden and take a slow canal boat.', '住老城、慢逛一座园林、坐一段手摇船。'),
-      tour: B('Humble Administrator’s Garden, Suzhou Museum, Lingering Garden and canal boats.', '拙政园、苏州博物馆、留园与水巷游船。')
+      travel: B('Classical gardens, canals and teahouses, 25 minutes from Shanghai.', '古典园林、水巷与茶馆，距上海仅 25 分钟高铁。'),
+      business: B('SIP near Jinji Lake hosts many foreign firms; Shanghai Hongqiao is half an hour away.', '金鸡湖工业园区外资企业云集，半小时直达上海虹桥。'),
+      special: B('Garden wedding ceremonies, old-town photo shoots and quiet long-stay lanes.', '园林婚礼、老城旅拍与安静的长住街巷。')
     },
     wuxi: {
-      trip: B('Turtle Head Park fills a free afternoon; continue by rail the same evening.', '鼋头渚填满空档下午，当晚可继续乘高铁出发。'),
-      vaca: B('Wake to Taihu lake views, then take the old-canal boat at night.', '醒来就是太湖景，夜里坐古运河游船。'),
-      tour: B('Taihu views, the Lingshan Grand Buddha and Nanchang Street by the old canal.', '太湖风光、灵山大佛与古运河南长街。')
+      travel: B('Taihu lake views, the Lingshan Grand Buddha and old-canal evenings.', '太湖风光、灵山大佛与古运河夜色。'),
+      business: B('A lakeside manufacturing hub on the Shanghai–Nanjing line.', '沪宁线上的太湖制造重镇，供应商拜访顺路。')
     },
     changzhou: {
-      trip: B('Tianning Temple and Qingguo Lane fit neatly into a free afternoon.', '天宁寺与青果巷，正好填满一个空档下午。'),
-      vaca: B('China Dinosaur Park anchors a family-friendly, easy-paced short break.', '中华恐龙园是亲子短假的快乐核心。')
+      travel: B('Tianning Temple, Qingguo Lane and a full-day family theme park.', '天宁寺、青果巷，还有适合亲子的整日主题乐园。'),
+      business: B('Industrial parks between Nanjing and Shanghai for same-day supplier visits.', '宁沪之间的工业园区，适合当日往返考察。')
     },
     hangzhou: {
-      biz: B('Wulin and lakeside conference venues, one hour by rail from Shanghai.', '武林与湖滨会展场地，高铁一小时到上海。'),
-      trip: B('West Lake at dusk and a Longjing tea stop fit into a work-trip evening.', '西湖黄昏与龙井品茶，出差晚上就能安排。'),
-      vaca: B('Lakeside mornings, tea hills, a slow day at Xixi Wetland and one deliberately empty afternoon.', '湖边清晨、茶山、西溪慢游，再特意留一个空白下午。'),
-      tour: B('Su Causeway, Three Pools, Longjing tea, Lingyin Temple, Hu Xueyan\'s Former Residence, Chenghuang Pavilion and Xixi Wetland.', '苏堤、三潭印月、龙井村、灵隐寺、胡雪岩故居、城隍阁与西溪湿地。')
+      travel: B('West Lake, Longjing tea, Lingyin Temple, Chenghuang Pavilion and Xixi Wetland.', '西湖、龙井、灵隐寺、城隍阁与西溪湿地。'),
+      business: B('Digital economy and e-commerce hub with strong conference facilities.', '数字经济与电商重镇，会展设施成熟。'),
+      special: B('Lakeside anniversary and wedding settings, wellness retreats and tea-country long stays.', '湖畔纪念日与婚礼、康养静修，以及茶乡长住。')
     },
     nanjing: {
-      biz: B('Xinjiekou business hotels and a Confucius Temple client dinner with history.', '新街口商务酒店，夫子庙客户晚宴有历史氛围。'),
-      trip: B('Walk a stretch of Ming city wall or the Presidential Palace between meetings.', '会议间隙走一段明城墙，或逛总统府。'),
-      tour: B('Sun Yat-sen Mausoleum, Ming Xiaoling, Ming walls, Nanjing Museum, Niushou Mountain and a night boat on the Qinhuai.', '中山陵、明孝陵、明城墙、南京博物院、牛首山与秦淮夜游。')
+      travel: B('Ming Xiaoling, Sun Yat-sen Mausoleum, Niushou Mountain and the Qinhuai night boat.', '明孝陵、中山陵、牛首山与秦淮夜游。'),
+      business: B('Provincial capital with government, universities and a growing tech scene.', '省会资源集中，政府、高校与科技产业考察便利。'),
+      special: B('Historic photo locations, commemorative visits and calm riverside stays.', '厚重历史中的旅拍与纪念之旅，河畔安静宜住。')
     },
     yangzhou: {
-      vaca: B('Morning tea, Ge Garden rockeries and long canal-side evenings.', '早茶、个园假山与漫长的运河傍晚。'),
-      tour: B('Morning tea, Slender West Lake, Daming Temple, Ge and He gardens, Dongguan old street.', '早茶、瘦西湖、大明寺、个园何园与东关老街。')
+      travel: B('Morning tea, Slender West Lake, Daming Temple and classical gardens.', '早茶、瘦西湖、大明寺与古典园林。'),
+      special: B('Slow canals, restorative gardens and a gentle pace for wellbeing or longer stays.', '慢运河、养心园林与舒缓节奏，适合康养与长住。')
     },
     wuzhen: {
-      biz: B('Conference facilities inside the scenic zones — Wuzhen Summit credentials.', '景区内就有会场，世界互联网大会级会展经验。'),
-      vaca: B('Sleep in the West Zone, take the night boat, wake over quiet stone bridges.', '住西栅、坐夜游船，在安静石桥间醒来。'),
-      tour: B('West Zone canals, old workshops, stone bridges and a quieter East Zone.', '西栅水巷与老作坊、石桥，再加安静的东栅。')
+      travel: B('Whitewashed houses, stone bridges, old workshops and night-lit canals.', '白墙黛瓦、石桥、老作坊与灯火水巷。'),
+      business: B('Real MICE credentials — the Wuzhen Summit venue sits inside the scenic zone.', '世界互联网大会级会展经验，会场就在景区内。'),
+      special: B('Atmospheric water-town photo shoots, intimate weddings and anniversary evenings.', '氛围感十足的水乡旅拍、小型婚礼与纪念日之夜。')
     },
     huangshan: {
-      biz: B('Summit or base hotels with meeting rooms for incentive trips and team offsites.', '山顶或山脚带会议室的酒店，适合奖励旅游与团队静修。'),
-      trip: B('Two days by high-speed rail, cable cars up, Hongcun added on the way back.', '高铁两天可达，索道上山，回程顺访宏村。'),
-      vaca: B('Sunrise over the clouds, a hot spring at Tangkou and a slow rest day.', '云海日出、汤口温泉，再加一个慢休息日。'),
-      tour: B('Granite peaks, Guest-Greeting Pine, cloud sea and an Hui village at the foot.', '花岗岩群峰、迎客松、云海，山脚还有徽派古村。')
+      travel: B('Granite peaks, Guest-Greeting Pine, cloud seas and hot springs.', '花岗岩群峰、迎客松、云海与温泉。'),
+      special: B('Sunrise photo shoots, mountain wellness and slow-base extended stays.', '云海日出旅拍、山间温泉康养与山脚慢住。')
     },
     hongcun: {
-      trip: B('An easy half-to-full-day add-on from Huangshan North station.', '距黄山北站约一小时，半日到一日都好安排。'),
-      vaca: B('Sleep in a converted old house; dusk by the Moon Pond with no agenda.', '住改造老宅，黄昏坐在月沼边什么都不安排。'),
-      tour: B('Hongcun Moon Pond and South Lake, Chengkan bagua lanes and Tangmo water street with night fish lanterns.', '宏村月沼南湖、呈坎八卦巷与唐模水街，还有夜间鱼灯。')
+      travel: B('Moon Pond, South Lake, bagua lanes and nightly fish lanterns.', '月沼、南湖、八卦巷与夜间鱼灯。'),
+      special: B('Hui old-house photo shoots, quiet artist residencies and long village stays.', '徽派老宅旅拍、安静创作与古村长住。')
     }
   };
 
-  var cards = [];
+  var templates = [];
   var chips = [];
   var summary = null;
+  var detail = null;
+  var grid = null;
 
   function currentMode() {
     var on = document.querySelector('.mode-chip.active');
@@ -627,37 +661,114 @@
     el.setAttribute('data-cn', cn);
   }
 
+  function cleanClone(node) {
+    var c = node.cloneNode(true);
+    c.removeAttribute('data-page-node-id');
+    c.removeAttribute('data-pnid-children');
+    var walk = document.createTreeWalker(c, NodeFilter.SHOW_COMMENT);
+    var notes = [];
+    while (walk.nextNode()) {
+      if ((walk.currentNode.nodeValue || '').indexOf('pnid:') >= 0) notes.push(walk.currentNode);
+    }
+    notes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    c.querySelectorAll('[data-page-node-id]').forEach(function (x) { x.removeAttribute('data-page-node-id'); });
+    return c;
+  }
+
+  function makeCard(tpl, city, mode) {
+    var c = cleanClone(tpl);
+    c.classList.add('reveal', 'in');
+    var pick = document.createElement('span');
+    pick.className = 'mode-pick';
+    setBi(pick, 'TOP PICK', '优先推荐');
+    var why = document.createElement('span');
+    why.className = 'mode-why';
+    var w = (WHY[city] || {})[mode];
+    if (w) setBi(why, w.en, w.zh);
+    var overlay = c.querySelector('.overlay');
+    if (overlay) { overlay.appendChild(pick); overlay.appendChild(why); }
+    if ((TOP[mode] || []).indexOf(city) >= 0) c.classList.add('mode-top');
+    return c;
+  }
+
   function apply() {
+    if (!grid || !templates.length) return;
     var mode = currentMode();
     var regionBtn = document.querySelector('.filter.active[data-filter]');
     var region = regionBtn ? regionBtn.getAttribute('data-filter') : 'all';
-    var top = TOP[mode] || [];
-    var shown = 0;
+    var groups = mode === 'all' ? ORDER : [mode];
+    var total = 0;
+    grid.innerHTML = '';
 
-    cards.forEach(function (card) {
-      var city = card.getAttribute('data-city') || '';
-      var fits = (FIT[city] || '').split(' ');
-      var okMode = mode === 'all' || fits.indexOf(mode) >= 0;
-      var okRegion = region === 'all' || card.getAttribute('data-region') === region;
-      var show = okMode && okRegion;
-      card.style.display = show ? '' : 'none';
-      card.style.order = (show && mode !== 'all') ? (top.indexOf(city) < 0 ? 20 : top.indexOf(city)) : '';
-      card.classList.toggle('mode-on', show && mode !== 'all');
-      card.classList.toggle('mode-top', show && top.indexOf(city) >= 0);
-      var why = card.querySelector('.mode-why');
-      if (why && show && mode !== 'all') {
-        var w = (WHY[city] || {})[mode];
-        if (w) setBi(why, w.en, w.zh);
-      }
-      if (show) shown++;
+    groups.forEach(function (g, gi) {
+      var p = PURPOSES[g];
+      var cities = templates.filter(function (tpl) {
+        var city = tpl.getAttribute('data-city') || '';
+        var fits = (FIT[city] || '').split(' ');
+        var okMode = fits.indexOf(g) >= 0;
+        var okRegion = region === 'all' || tpl.getAttribute('data-region') === region;
+        return okMode && okRegion;
+      });
+      cities.sort(function (a, b) {
+        var ia = (TOP[g] || []).indexOf(a.getAttribute('data-city'));
+        var ib = (TOP[g] || []).indexOf(b.getAttribute('data-city'));
+        if (ia < 0) ia = 99;
+        if (ib < 0) ib = 99;
+        return ia - ib;
+      });
+      if (!cities.length) return;
+      total += cities.length;
+
+      var section = document.createElement('div');
+      section.className = 'dest-group';
+      var head = document.createElement('div');
+      head.className = 'dest-group-head';
+      head.innerHTML =
+        '<div class="dgh-top"><span class="dgh-num">0' + (ORDER.indexOf(g) + 1) + '</span>' +
+        '<h3></h3></div><p class="dgh-items"></p><p class="dgh-intro"></p>';
+      head.querySelector('h3').textContent = txt(p.title);
+      head.querySelector('h3').setAttribute('data-cn', p.title.zh);
+      head.querySelector('h3').setAttribute('data-en', p.title.en);
+      var items = head.querySelector('.dgh-items');
+      items.textContent = txt(p.items);
+      items.setAttribute('data-cn', p.items.zh);
+      items.setAttribute('data-en', p.items.en);
+      var intro = head.querySelector('.dgh-intro');
+      intro.textContent = txt(p.intro);
+      intro.setAttribute('data-cn', p.intro.zh);
+      intro.setAttribute('data-en', p.intro.en);
+      section.appendChild(head);
+
+      var row = document.createElement('div');
+      row.className = 'dest-row';
+      cities.forEach(function (tpl) {
+        var city = tpl.getAttribute('data-city') || '';
+        row.appendChild(makeCard(tpl, city, g));
+      });
+      section.appendChild(row);
+      grid.appendChild(section);
     });
 
     if (mode === 'all') {
-      setBi(summary, 'Pick a travel style to see the best-fit cities.', '选择玩法方向，查看最适合的城市。');
+      setBi(summary, 'Three travel purposes · ' + total + ' city matches shown, grouped by purpose.', '三大旅行目的方向 · 共 ' + total + ' 个城市匹配，按方向分组排列。');
     } else {
-      setBi(summary,
-        shown + ' cities fit ' + MODES[mode].en + ' · top three marked as TOP PICK.',
-        shown + ' 座城市适合' + MODES[mode].zh + ' · 前三名已标注为优先推荐。');
+      setBi(summary, PURPOSES[mode].title.en + ' · ' + total + ' city matches · top three marked as TOP PICK.', PURPOSES[mode].title.zh + ' · ' + total + ' 座城市匹配 · 前三名已标注为优先推荐。');
+    }
+    if (detail) {
+      if (mode === 'all') {
+        detail.innerHTML = '';
+      } else {
+        var p = PURPOSES[mode];
+        detail.innerHTML = '<span class="pd-label"></span><span class="pd-items"></span>';
+        var l = detail.querySelector('.pd-label');
+        l.textContent = txt(p.title);
+        l.setAttribute('data-cn', p.title.zh);
+        l.setAttribute('data-en', p.title.en);
+        var it = detail.querySelector('.pd-items');
+        it.textContent = txt(p.items);
+        it.setAttribute('data-cn', p.items.zh);
+        it.setAttribute('data-en', p.items.en);
+      }
     }
 
     try {
@@ -667,26 +778,27 @@
   }
 
   function init() {
-    cards = Array.prototype.slice.call(document.querySelectorAll('.dest-card'));
+    grid = document.querySelector('.dest-grid');
     chips = Array.prototype.slice.call(document.querySelectorAll('.mode-chip'));
     summary = document.getElementById('mode-summary');
-    if (!cards.length || !chips.length) return;
+    detail = document.getElementById('purpose-detail');
+    if (!grid || !chips.length) return;
 
-    cards.forEach(function (card) {
+    templates = Array.prototype.slice.call(grid.querySelectorAll('.dest-card'));
+    templates.forEach(function (card) {
       var m = (card.getAttribute('href') || '').match(/#([a-z]+)/);
       if (m) card.setAttribute('data-city', m[1]);
-      var overlay = card.querySelector('.overlay');
-      if (!overlay) return;
-      var pick = document.createElement('span');
-      pick.className = 'mode-pick';
-      setBi(pick, 'TOP PICK', '优先推荐');
-      var why = document.createElement('span');
-      why.className = 'mode-why';
-      overlay.appendChild(pick);
-      overlay.appendChild(why);
     });
 
+    // Support deep links from the homepage: destinations.html?purpose=travel|business|special
+    var fromUrl = '';
+    try {
+      var q = new URLSearchParams(location.search).get('purpose') || '';
+      if (PURPOSES[q] || q === 'all') fromUrl = q;
+    } catch (e) {}
+    var start = fromUrl || 'all';
     chips.forEach(function (chip) {
+      chip.classList.toggle('active', chip.getAttribute('data-mode') === start);
       chip.addEventListener('click', function () {
         chips.forEach(function (c) { c.classList.remove('active'); });
         chip.classList.add('active');
@@ -694,11 +806,9 @@
       });
     });
 
-    // Province filters are wired in app.js; re-apply the style filter after them.
     document.addEventListener('click', function (e) {
       if (e.target && e.target.classList && e.target.classList.contains('filter')) apply();
     });
-    // Language switch is wired in app.js; refresh generated bilingual labels after it.
     document.querySelectorAll('.lang-switch button').forEach(function (b) {
       b.addEventListener('click', function () { apply(); });
     });
