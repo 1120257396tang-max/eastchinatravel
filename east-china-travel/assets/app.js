@@ -76,8 +76,9 @@
     if (document.getElementById('price-disclaimer')) return;
     var main = document.querySelector('main');
     if (!main) return;
-    var path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    var pricePages = ['city.html', 'food.html', 'shopping.html', 'routes.html', 'prepare.html'];
+    var seg = location.pathname.split('/').filter(Boolean)[0] || 'index';
+    var path = seg.toLowerCase().replace(/\.html$/, '');
+    var pricePages = ['city', 'food', 'shopping', 'routes', 'prepare'];
     if (pricePages.indexOf(path) < 0 && !document.querySelector('[class*="price"], .budget, .spot-fee')) return;
     var box = document.createElement('div');
     box.id = 'price-disclaimer';
@@ -85,14 +86,18 @@
     box.innerHTML =
       '<div class="pd-tag" data-cn="价格说明">PRICE ESTIMATES</div>' +
       '<p data-cn="本页所有价格仅为估算，仅供行程预算参考。估算依据：2026 年景区/交通/商户官方及主流预订平台公开价目，按淡旺季、平日与节假日、票种与渠道差异整理为区间；外币金额以人民币为基准按固定参考汇率换算（1 CNY ≈ 0.139 USD ≈ 0.128 EUR），未计支付手续费与实时汇率波动。实际价格以官方购票页及当日公告为准。">' +
-      'All prices on this page are estimates for budgeting only. Basis: officially published 2026 fares and mainstream booking platforms, shown as ranges reflecting peak/off-peak seasons, weekdays vs. holidays, ticket types and channel differences. Foreign-currency figures are converted from CNY at a fixed reference rate (1 CNY ≈ 0.139 USD ≈ 0.128 EUR) and exclude payment fees and live exchange-rate changes. Always confirm the actual price on the official booking page.</p>';
+      'All prices on this page are estimates for budgeting only. Basis: officially published 2026 fares and mainstream booking platforms, shown as ranges reflecting peak/off-peak seasons, weekdays vs. holidays, ticket types and channel differences. Foreign-currency figures are converted from CNY at a fixed reference rate (1 CNY ≈ 0.139 USD ≈ 0.128 EUR) and exclude payment fees and live exchange-rate changes. Always confirm the actual price on the official booking page.</p>' +
+      '<p class="pd-checked"><b data-cn="最后核对：2026 年 12 月">Last checked: Dec 2026</b> · ' +
+      '<a href="https://www.nia.gov.cn/" target="_blank" rel="noopener" data-cn="国家移民管理局 ↗">NIA ↗</a> · ' +
+      '<a href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">12306 ↗</a> · ' +
+      '<a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener" data-cn="国家税务总局 ↗">STA ↗</a></p>';
     main.appendChild(box);
   }
 
   /* ---------- floating WhatsApp contact button (visible on every page) ---------- */
   function injectWaFloat() {
     if (document.getElementById('wa-float')) return;
-    var waUrl = 'https://wa.me/15550000000?text=Hi!%20I%27d%20like%20a%20custom%20itinerary%20and%20quote%20for%20East%20China.';
+    var waUrl = 'https://wa.me/8615572494967?text=Hi!%20I%27d%20like%20a%20custom%20itinerary%20and%20quote%20for%20East%20China.';
     var icon = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.5 1.8 6.4L3 29l7.3-2.2c1.8 1 3.8 1.5 5.7 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.3 1.3 1.3-4.2-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C5.7 9.7 10.3 5.2 16 5.2c2.7 0 5.3 1.1 7.2 3 1.9 1.9 3 4.5 3 7.2 0 5.7-4.6 10.4-10.2 10.4zm5.7-7.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.3z"/></svg>';
     var box = document.createElement('div');
     box.id = 'wa-float';
@@ -104,6 +109,7 @@
       '<div class="wa-float-title" data-cn="定制你的华东行程">Plan your East China trip</div>' +
       '<p class="wa-float-text" data-cn="通过 WhatsApp 联系我们，获取专属行程方案与报价。">Message us on WhatsApp for a tailor-made itinerary and quote.</p>' +
       '<a class="wa-float-cta" href="' + waUrl + '" target="_blank" rel="noopener"><span data-cn="在 WhatsApp 上联系我们">Chat with us on WhatsApp</span></a>' +
+      '<div class="wa-float-num">+86 155 7249 4967</div>' +
       '</div>' +
       '<button type="button" class="wa-float-btn" aria-label="WhatsApp">' + icon +
       '<span data-cn="WhatsApp 咨询">WhatsApp</span></button>';
@@ -145,9 +151,11 @@
   });
 
   /* ---------- active nav ---------- */
-  var here = location.pathname.split('/').pop() || 'index.html';
+  var here = (location.pathname.split('/').pop() || 'index').toLowerCase().replace(/\.html$/, '');
   document.querySelectorAll('.nav-links a').forEach(function (a) {
-    if (a.getAttribute('href') === here) a.classList.add('active');
+    var href = (a.getAttribute('href') || '').replace(/^\.\//, '').toLowerCase();
+    if ((href === 'index' || href === '') && (here === 'index' || here === '')) a.classList.add('active');
+    else if (href && href === here) a.classList.add('active');
   });
 
   /* ---------- reveal ---------- */
@@ -270,7 +278,7 @@
       var on = RB.selected.indexOf(c.id) >= 0;
       return '<button type="button" class="rb-city' + (on ? ' on' : '') + dim + '" data-city="' + c.id + '" aria-pressed="' + on + '">' +
         '<span class="rb-num">' + (on ? RB.selected.indexOf(c.id) + 1 : '') + '</span>' +
-        '<img src="' + c.img + '" alt="">' +
+        '<img src="' + c.img + '" loading="lazy" decoding="async" alt="' + rbEsc(rbName(c.id)) + ', East China">' +
         '<span class="rb-city-body"><b>' + rbEsc(rbName(c.id)) + '</b><small>' +
         rbEsc(pickText(c.region)) + ' · ' + rbEsc(pickText(c.days)) + ' · ' + tags.map(rbTagLabel).join(' / ') + '</small></span></button>';
     }).join('');
@@ -333,7 +341,7 @@
     var budgetLo = Math.round(lo / 100) * 100, budgetHi = Math.round(hi / 100) * 100;
     var chain = ids.map(function (id, i) {
       var c = rbFind(id);
-      return '<a class="rb-stop" href="city.html#' + id + '">' + rbEsc(rbName(id)) + '</a>' +
+      return '<a class="rb-stop" href="/city/' + id + '">' + rbEsc(rbName(id)) + '</a>' +
         (i < ids.length - 1 ? '<span class="rb-arrow">→</span>' : '');
     }).join('');
     var legs = '';
@@ -362,7 +370,36 @@
       '<div class="rb-legs">' + legs + '</div>' +
       '<p class="rb-note">' + T(
         'Suggested entry: ' + names[0] + '; exit: ' + names[names.length - 1] + '. Budget covers city stays and daily spending only — international flights are excluded. All timings are estimates; verify trains on 12306 before booking.',
-        '建议从' + names[0] + '入境、从' + names[names.length - 1] + '离开。预算仅含城市段住宿与日常开销，不含往返中国的大交通。车程为估算值，订票前请在 12306 核实。') + '</p>';
+        '建议从' + names[0] + '入境、从' + names[names.length - 1] + '离开。预算仅含城市段住宿与日常开销，不含往返中国的大交通。车程为估算值，订票前请在 12306 核实。') + '</p>'; +
+      '<button type="button" class="btn btn-ghost rb-copy" data-cn="复制行程清单">Copy itinerary checklist</button>';
+    var copyBtn = host.querySelector('.rb-copy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var lines = [
+        'East China Travel — ' + names.join(' -> '),
+        T(totalDays + ' days · ' + ids.length + ' cities · est. ' + budgetText + ' / person', totalDays + ' 天 · ' + ids.length + ' 城 · 人均预算约 ' + budgetText),
+        '',
+        T('DAY BY DAY', '逐日安排'),
+        dayHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+        '',
+        T('INTERCITY TRANSPORT', '城市间交通'),
+        legs.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+        '',
+        T('PRE-DEPARTURE CHECKLIST', '出发清单'),
+        '- ' + T('Passport (6+ months validity) & visa / visa-free proof', '护照（有效期 6 个月以上）与签证/免签证明'),
+        '- ' + T('Alipay & WeChat Pay linked to an international card', '支付宝与微信支付绑定国际银行卡'),
+        '- ' + T('12306 account with passport details; eSIM or local SIM', '12306 护照账号；eSIM 或本地电话卡'),
+        '- ' + T(' attraction reservations, hotel confirmations, travel insurance', '景点实名预约、酒店确认单、旅行保险'),
+        '',
+        T('Prices are estimates; verify on official booking pages. Last checked: Dec 2026.', '价格仅为估算，以官方购票页为准。最后核对：2026 年 12 月。')
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(function () { copyBtn.textContent = isZh() ? '已复制 ✓' : 'Copied ✓'; });
+      } else {
+        var ta = document.createElement('textarea'); ta.value = lines; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); copyBtn.textContent = isZh() ? '已复制 ✓' : 'Copied ✓'; } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
     try { applyCurrency(localStorage.getItem('jg-cur') || 'CNY'); } catch (e) { applyCurrency('CNY'); }
     if (!noScroll) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -437,7 +474,7 @@
       var c = passport.value;
       if (!c) {
         setBi('checker-title', 'Select your passport', '选择你的护照');
-        setBi('checker-status', 'Waiting for input', '等待输入');
+        setBi('checker-status', 'Select your passport to see your route', '选择护照以查看入境方式');
         setBi('checker-body', 'Pick a country above to see which entry route usually applies. Always reconfirm with the National Immigration Administration before you fly.', '在上方选择国籍，查看通常适用的入境方式。出行前请再次向国家移民管理局核实。');
         document.getElementById('checker-list').innerHTML = '';
         return;
@@ -482,10 +519,10 @@
         },
         transit: {
           enTitle: '240-hour transit', cnTitle: '240小时过境免签', enStatus: 'ONWARD TICKET NEEDED', cnStatus: '需联程客票',
-          enBody: 'Holders of ' + c + ' passports can use the 240-hour transit visa-free scheme: arrive at one of 65 designated ports with a confirmed onward ticket to a third country or region within 240 hours, and stay only within the permitted areas of 24 provinces.',
-          cnBody: c + '护照可适用240小时过境免签：持240小时内前往第三国或地区的确定联程客票，从65个指定口岸入境，并在24个省份的规定区域内停留。',
-          enList: ['Onward ticket to a third country/region', 'Clock starts 00:00 the day after entry', 'Stay within the allowed area', 'Passport valid at least 3 months'],
-          cnList: ['需前往第三国/地区的联程客票', '自入境次日零时起算', '不得超出规定停留区域', '护照有效期不少于3个月']
+          enBody: 'Holders of ' + c + ' passports can use the 240-hour transit visa-free scheme: enter via one of 65 designated ports with a confirmed onward ticket to a third country or region within 240 hours, and stay within the permitted areas of 24 provinces. The "third country/region" includes Hong Kong, China; Macao, China and Taiwan, China when listed on the onward ticket.',
+          cnBody: c + '护照可适用240小时过境免签：持240小时内前往第三国或地区的确定联程客票，从65个指定口岸入境，并在24个省份的规定区域内停留。联程票目的地所含的第三地包括中国香港、中国澳门、中国台湾地区。',
+          enList: ['Onward ticket to a third country/region (incl. Hong Kong, China / Macao, China / Taiwan, China)', 'Clock starts 00:00 the day after entry', 'Major ports include Beijing Capital/Daxing, Shanghai Pudong/Hongqiao, Guangzhou Baiyun, Chengdu Tianfu, Hangzhou Xiaoshan, Nanjing Lukou and Xi\'an Xianyang', 'Stay within the 24-province permitted area; cross-province travel must stay inside allowed zones', 'Passport valid at least 3 months'],
+          cnList: ['需有前往第三国/地区的联程客票（含中国香港、中国澳门、中国台湾地区）', '自入境次日零时起算', '主要口岸含北京首都/大兴、上海浦东/虹桥、广州白云、成都天府、杭州萧山、南京禄口、西安咸阳等', '限在24省规定区域内活动，跨省亦不得超出允许范围', '护照有效期不少于3个月']
         },
         hainan: {
           enTitle: 'Hainan 30 days only', cnTitle: '仅海南30天免签', enStatus: 'REGIONAL WAIVER', cnStatus: '区域性免签',
@@ -509,14 +546,14 @@
       var l = document.getElementById('checker-list');
       // 每条要点都链接到对应的详解板块；涉及官方政策的指向移民局公告
       var NIA = 'https://www.nia.gov.cn/n741440/n741577/c1829939/content.html';
-      var GUIDE = 'prepare.html#visa';
+      var GUIDE = '/prepare#visa';
       // 按 kind + 索引决定跳转目标
       var linkMap = {
-        china:    [GUIDE, 'prepare.html#arrival', GUIDE],
+        china:    [GUIDE, '/prepare#arrival', GUIDE],
         region:   [GUIDE, GUIDE, NIA],
-        unilateral:[GUIDE, GUIDE, 'prepare.html#arrival', GUIDE],
-        mutual:   [GUIDE, NIA, 'prepare.html#arrival', GUIDE],
-        transit:  [GUIDE, GUIDE, GUIDE, GUIDE],
+        unilateral:[GUIDE, GUIDE, '/prepare#arrival', GUIDE],
+        mutual:   [GUIDE, NIA, '/prepare#arrival', GUIDE],
+        transit:  [GUIDE, GUIDE, GUIDE, GUIDE, NIA],
         hainan:   [GUIDE, GUIDE, GUIDE, NIA],
         visa:     [GUIDE, GUIDE, GUIDE, NIA]
       };
@@ -529,7 +566,36 @@
           ' data-en="' + x.replace(/"/g, '&quot;') + '" data-cn="' + m.cnList[i].replace(/"/g, '&quot;') + '">' +
           (isZh() ? m.cnList[i] : x) + '</a></li>';
       }).join('');
+      var t = ptype ? ptype.value : 'ordinary';
+      var typeNote = {
+        ordinary:  ['', ''],
+        official:  ['Official / diplomatic passports follow separate visa and waiver rules — confirm directly with the NIA or a Chinese embassy before travel.', '公务、外交护照适用单独的签证与免签安排，出行前请直接向国家移民管理局或中国使领馆核实。'],
+        minor:     ['Minors under 18 need a valid passport of their own plus parent/guardian consent; some waivers and arrival forms require both parents\' details.', '未满 18 岁未成年人须持本人有效护照，并准备监护人同意材料；部分免签与入境填报需提供父母信息。'],
+        dual:      ['Dual nationals: check which passport you will use to enter and leave mainland China; entry waivers are judged by the passport presented at the border, and Chinese visa rules may apply to the other nationality.', '双国籍人士：请确认进出中国内地使用的证件；免签按入境时出示的护照国籍判定，另一国籍可能仍受中国签证规定约束。']
+      }[t] || ['', ''];
+      var box = document.getElementById('checker-note');
+      if (box) {
+        box.innerHTML = (typeNote[0]
+          ? '<p class="checker-type-note" data-en="' + typeNote[0].replace(/"/g, '&quot;') + '" data-cn="' + typeNote[1].replace(/"/g, '&quot;') + '">' + (isZh() ? typeNote[1] : typeNote[0]) + '</p>'
+          : '') +
+          '<p class="checker-verified"><span data-cn="政策核对：2026 年 12 月">Last checked: Dec 2026</span> · <a href="' + NIA + '" target="_blank" rel="noopener" data-cn="移民局官方原文 ↗">Official NIA policy ↗</a></p>';
+      }
     }
+    /* Searchable passport list (200+ entries) */
+    var search = document.getElementById('passport-search');
+    if (search) {
+      search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        Array.prototype.forEach.call(passport.options, function (opt) {
+          if (!opt.value) { opt.hidden = false; return; }
+          var en = (opt.getAttribute('data-en') || opt.textContent || '').toLowerCase();
+          var cn = (opt.getAttribute('data-cn') || '').toLowerCase();
+          opt.hidden = !!(q && en.indexOf(q) < 0 && cn.indexOf(q) < 0);
+        });
+      });
+    }
+    var ptype = document.getElementById('passport-type');
+    if (ptype) ptype.addEventListener('change', checkPassport);
     passport.addEventListener('change', checkPassport);
     checkPassport();
   }
@@ -549,7 +615,7 @@
   window.CG.isZh = isZh;
 })();
 
-/* ===== destination travel-purpose filter (destinations.html only) ===== */
+/* ===== destination travel-purpose filter (destinations page only) ===== */
 (function () {
   'use strict';
 
@@ -790,7 +856,7 @@
       if (m) card.setAttribute('data-city', m[1]);
     });
 
-    // Support deep links from the homepage: destinations.html?purpose=travel|business|special
+    // Support deep links from the homepage: destinations?purpose=travel|business|special
     var fromUrl = '';
     try {
       var q = new URLSearchParams(location.search).get('purpose') || '';
