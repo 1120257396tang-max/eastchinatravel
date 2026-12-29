@@ -756,7 +756,8 @@
     var w = (WHY[city] || {})[mode];
     if (w) setBi(why, w.en, w.zh);
     var overlay = c.querySelector('.overlay');
-    if (overlay) { overlay.appendChild(pick); overlay.appendChild(why); }
+    if (overlay) overlay.appendChild(why);
+    c.appendChild(pick);
     if ((TOP[mode] || []).indexOf(city) >= 0) c.classList.add('mode-top');
     return c;
   }
