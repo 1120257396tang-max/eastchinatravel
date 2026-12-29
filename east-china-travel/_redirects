@@ -1,0 +1,4 @@
+# Intentionally empty: no redirect rules.
+# Cloudflare Pages natively serves /prepare from prepare.html and 308-redirects
+# /prepare.html to /prepare. Any rewrite from /prepare to /prepare.html here
+# would collide with that built-in 308 and create an infinite redirect loop.
