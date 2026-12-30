@@ -674,3 +674,23 @@ img{max-width:100%;height:auto}
   .hero-quick a,.visa-hint a,.visa-sources a,.checked-note a,.pd-checked a,.step-links a,.checker-verified a,.rb-stop a,.at-byline a{display:inline-block;min-width:44px;padding:14px 2px;margin:-14px -2px}
   .wa-float-card{width:min(290px,calc(100vw - 32px))}
 }
+
+/* ---------- /plan launch: outlined nav CTA, home teaser, contextual plugs ---------- */
+.nav-links a.nav-plan-btn{border:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:2px;padding:8px 14px;font-size:12.5px;font-weight:700;letter-spacing:.04em;line-height:1.3;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.nav-links a.nav-plan-btn:hover,.nav-links a.nav-plan-btn.active{background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
+.hero-plan-link{margin-left:14px}
+.plan-card-popular{position:relative;border:2px solid var(--ink)}
+.plan-badge{position:absolute;top:18px;right:20px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px}
+.plan-teaser-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.plan-teaser-note{margin:0;font-size:12.5px;color:var(--ink-soft)}
+.plan-teaser-note a{border-bottom:1px solid var(--ink);color:var(--ink)}
+.plan-plug{padding:28px 0}
+.plan-plug-line{margin:0;background:var(--paper-2);border-left:4px solid var(--cinnabar);padding:16px 22px;font-size:14px;line-height:1.6}
+.plan-plug-line a{font-weight:700;border-bottom:1px solid var(--ink)}
+.plan-plug-line a:hover{background:var(--ink);color:#fff}
+@media(max-width:640px){
+  .nav-links a.nav-plan-btn{width:100%;justify-content:center;margin-top:6px}
+  .plan-teaser-foot{flex-direction:column;align-items:stretch}
+  .plan-teaser-foot .btn{justify-content:center;width:100%}
+  .hero-quick a.hero-plan-link{display:inline-block;margin-left:0;margin-top:6px}
+}

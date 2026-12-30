@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="East China Travel">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>Plan My Trip — Personal Itinerary Consulting | East China Travel</title>
+  <meta name="description" content="Personal itinerary consulting for East China. Four plans from $29 to $199 — no commissions, no hidden fees, you book everything yourself.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico" sizes="any">
+  <link rel="canonical" href="https://eastchinatravel.pages.dev/plan">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="East China Travel">
+  <meta property="og:title" content="Plan My Trip — Personal Itinerary Consulting | East China Travel">
+  <meta property="og:description" content="Personal itinerary consulting for East China. Four plans from $29 to $199 — no commissions, no hidden fees, you book everything yourself.">
+  <meta property="og:url" content="https://eastchinatravel.pages.dev/plan">
+  <meta property="og:image" content="https://eastchinatravel.pages.dev/assets/og-cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Plan My Trip — Personal Itinerary Consulting | East China Travel">
+  <meta name="twitter:description" content="Personal itinerary consulting for East China. Four plans from $29 to $199 — no commissions, no hidden fees, you book everything yourself.">
+  <meta name="twitter:image" content="https://eastchinatravel.pages.dev/assets/og-cover.webp">
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --paper: #fffdf8;
+      --tint: #f4eee1;
+      --ink: #1c1b18;
+      --muted: #625e55;
+      --line: #ded7c8;
+      --line-strong: #b5a78f;
+      --serif: Georgia, "Times New Roman", Times, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0 20px;
+    }
+
+    .site-name {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .page-title {
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    /* Shared type */
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      margin: 0 0 10px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    section { padding: 64px 0; }
+
+    .section-head {
+      margin-bottom: 30px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      margin: 0 0 22px;
+    }
+
+    .hero-copy {
+      max-width: 70ch;
+      margin: 0 0 22px;
+      font-size: 1.05rem;
+    }
+
+    .hero-note {
+      margin: 0 0 26px;
+      font-weight: 600;
+      max-width: 70ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      text-align: center;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #3a3832;
+      border-color: #3a3832;
+      color: var(--bg);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Plans */
+    .plans {
+      border-top: 1px solid var(--line);
+      padding-top: 64px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 32px 28px 28px;
+    }
+
+    .plan-featured {
+      background: var(--tint);
+      border: 2px solid var(--ink);
+      padding: 31px 27px 27px;
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 24px;
+      margin-bottom: 14px;
+    }
+
+    .plan-name {
+      font-size: 1.5rem;
+      margin: 0;
+    }
+
+    .badge {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      white-space: nowrap;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plan-price .amount {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 4.5vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .plan-price .unit {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .plan-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      margin: 0 0 14px;
+    }
+
+    .plan-audience {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0 0 30px;
+      padding: 0;
+      font-size: 0.93rem;
+    }
+
+    .plan-features li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .plan-features li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--line-strong);
+    }
+
+    .plan-features strong { font-weight: 700; }
+
+    .plan .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* Add-ons */
+    .addons {
+      border-top: 1px solid var(--line);
+    }
+
+    .addons-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .addon-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .addon-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 18px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .addon-list .addon-price {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    /* Free ways to start */
+    .free {
+      border-top: 1px solid var(--line);
+    }
+
+    .free-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .free-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 26px 28px;
+    }
+
+    .free-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .free-item strong {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* FAQ */
+    .faq {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 20px 0;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--sans);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--muted);
+      flex: none;
+    }
+
+    .faq-item[open] summary::after { content: "\2212"; }
+
+    .faq-answer {
+      margin: 0 0 22px;
+      max-width: 78ch;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .faq-answer p { margin: 0; }
+
+    /* Final CTA */
+    .final-cta {
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .final-cta .wrap { max-width: 720px; }
+
+    .final-cta h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      margin: 0 0 16px;
+    }
+
+    .final-cta p {
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 36px;
+    }
+
+    .disclaimer {
+      margin: 0;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--muted);
+      max-width: 78ch;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .plans-grid { grid-template-columns: 1fr; }
+      .addons-layout, .free-grid { grid-template-columns: 1fr; gap: 18px; }
+      section { padding: 48px 0; }
+      .hero { padding: 56px 0 44px; }
+      .plans { padding-top: 48px; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding: 0 18px; }
+      .plan, .plan-featured { padding: 26px 22px; }
+      .addon-list li { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-name">East China Travel</p>
+      <p class="page-title">Plan My Trip — Personal Itinerary Consulting</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <h1 id="hero-heading">East China, planned around you</h1>
+        <p class="hero-copy">Free guides can only take you so far. If you want a route built for your dates, your pace and your interests — by someone who actually lives here — pick a plan below. You book everything yourself; I make sure you book the right things, in the right order. No commissions, no hidden fees, no tour-group detours.</p>
+        <p class="hero-note">Not sure yet? Start with a free 15-minute WhatsApp chat — no obligation.</p>
+        <a class="btn" href="https://wa.me/8615572494967?text=Hi%2C%20I%20found%20East%20China%20Travel%20and%20would%20like%20a%20free%2015-minute%20chat%20about%20my%20trip." target="_blank" rel="noopener" data-cta="whatsapp-free">Chat free on WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="plans" aria-labelledby="plans-heading">
+      <div class="wrap">
+        <h2 class="sr-only" id="plans-heading">Plans</h2>
+        <div class="plans-grid">
+          <article class="plan">
+            <div class="plan-top">
+              <h3 class="plan-name">Route Review</h3>
+            </div>
+            <p class="plan-price"><span class="amount">$29</span><span class="unit">/ review</span></p>
+            <p class="plan-tagline">A second pair of local eyes on your plan.</p>
+            <p class="plan-audience">Best if you have already drafted an itinerary and want it checked before you book — or want a focused 1-hour consultation.</p>
+            <ul class="plan-features">
+              <li>Written review of your draft route, or a 1-hour WhatsApp consultation + written summary</li>
+              <li>What to keep, what to cut, what to re-order — and why</li>
+              <li>Train, timing and reservation pitfalls flagged</li>
+              <li>Delivered within 2 working days</li>
+              <li><strong>Upgrade within 14 days and the full $29 is credited</strong> toward Essential, Signature or Companion</li>
+            </ul>
+            <a class="btn btn-outline" href="https://wa.me/8615572494967?text=Hi%2C%20I%27m%20interested%20in%20the%20Route%20Review%20%28%2429%29.%20Here%20is%20my%20draft%20itinerary%20/%20my%20questions%3A" target="_blank" rel="noopener" data-cta="plan-route-review">Start with Route Review</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-top">
+              <h3 class="plan-name">Essential</h3>
+            </div>
+            <p class="plan-price"><span class="amount">$39</span><span class="unit">/ trip</span></p>
+            <p class="plan-tagline">A solid route, without the research spiral.</p>
+            <p class="plan-audience">Best for independent travelers who roughly know where they want to go and just need a route that works.</p>
+            <ul class="plan-features">
+              <li>Up to 5 days, up to 2 cities</li>
+              <li>Day-by-day route: where to go, in what order, how to get there</li>
+              <li>Where to stay: the right neighborhoods in each city</li>
+              <li>Handy links: visa checker, payments guide, train booking</li>
+              <li>1 round of tweaks included</li>
+              <li>Delivered as a clean PDF within 3 working days</li>
+            </ul>
+            <a class="btn btn-outline" href="https://wa.me/8615572494967?text=Hi%2C%20I%27m%20interested%20in%20the%20Essential%20itinerary%20plan%20%28%2439%29.%20My%20dates%20and%20cities%20are%3A" target="_blank" rel="noopener" data-cta="plan-essential">Start with Essential</a>
+          </article>
+
+          <article class="plan plan-featured">
+            <div class="plan-top">
+              <h3 class="plan-name">Signature</h3>
+              <span class="badge">Most popular</span>
+            </div>
+            <p class="plan-price"><span class="amount">$99</span><span class="unit">/ trip</span></p>
+            <p class="plan-tagline">Your whole trip, sorted before you fly.</p>
+            <p class="plan-audience">Best for first-time visitors to China who want to save hours of research and avoid the classic mistakes.</p>
+            <ul class="plan-features">
+              <li>Up to 7 days, up to 3 cities</li>
+              <li>Full day-by-day itinerary with timings and train connections</li>
+              <li>Hotel shortlist in each city (2–3 options, you book direct)</li>
+              <li>Restaurant picks matched to your taste and dietary needs</li>
+              <li>Setup walkthroughs: Alipay &amp; WeChat Pay, eSIM, 12306 train tickets, attraction reservations</li>
+              <li>14 days of WhatsApp Q&amp;A before departure (9:00–22:00 China time)</li>
+              <li>2 rounds of revisions included</li>
+              <li>Delivered as a PDF within 3–5 working days</li>
+            </ul>
+            <a class="btn" href="https://wa.me/8615572494967?text=Hi%2C%20I%27m%20interested%20in%20the%20Signature%20custom%20itinerary%20%28%2499%29.%20My%20dates%20and%20cities%20are%3A" target="_blank" rel="noopener" data-cta="plan-signature">Plan my trip — Signature</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-top">
+              <h3 class="plan-name">Companion</h3>
+            </div>
+            <p class="plan-price"><span class="amount">$199</span><span class="unit">/ trip</span></p>
+            <p class="plan-tagline">A local in your pocket, the whole way.</p>
+            <p class="plan-audience">Best for honeymooners, families, travelers with parents or kids — anyone who wants backup on the ground.</p>
+            <ul class="plan-features">
+              <li>Everything in Signature (up to 7 days, up to 3 cities)</li>
+              <li>Unlimited reasonable revisions before departure</li>
+              <li><strong>WhatsApp support during your trip</strong>, 8:00–23:00 China time, every day</li>
+              <li>Plan B on the spot: missed trains, bad weather, long queues</li>
+              <li>Help with bookings, and Chinese phrases/messages written for drivers and hotels</li>
+              <li>Emergency guidance: who to call, what to say, where to go</li>
+            </ul>
+            <a class="btn btn-outline" href="https://wa.me/8615572494967?text=Hi%2C%20I%27m%20interested%20in%20the%20Companion%20plan%20%28%24199%29%20with%20on-trip%20WhatsApp%20support.%20My%20dates%20and%20cities%20are%3A" target="_blank" rel="noopener" data-cta="plan-companion">Travel with a Companion</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="addons" aria-labelledby="addons-heading">
+      <div class="wrap addons-layout">
+        <div class="section-head">
+          <h2 class="section-title" id="addons-heading">Add-ons</h2>
+        </div>
+        <ul class="addon-list">
+          <li><span>Extra day on your itinerary</span><span class="addon-price">— $12/day</span></li>
+          <li><span>Extra city</span><span class="addon-price">— $19/city</span></li>
+          <li><span>Rush delivery (24 hours)</span><span class="addon-price">— +$29</span></li>
+          <li><span>Extra Companion support days</span><span class="addon-price">— $15/day</span></li>
+          <li><span>Extra revision round</span><span class="addon-price">— $15</span></li>
+          <li><span>Traveling as a group? Up to 4 people included free.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="free" aria-labelledby="free-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="free-heading">Free ways to start</h2>
+        </div>
+        <div class="free-grid">
+          <div class="free-item">
+            <p><strong>Free 15-minute WhatsApp chat</strong> — talk through your route, ask your biggest questions. No sales pitch, no obligation.</p>
+          </div>
+          <div class="free-item">
+            <p><strong>Free itinerary review</strong> — already drafted your own plan? Send it over and I'll reply with 3 concrete ways to improve it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="faq-heading">FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>1. Are you a travel agency? Do you book things for me?</summary>
+            <div class="faq-answer"><p>No — and that's the point. I'm an independent local consultant. I plan and advise; you book hotels, trains and tickets yourself, directly, at the real price. I take no commission from anyone, so every recommendation is made for you, not for a sponsor.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>2. How do I pay?</summary>
+            <div class="faq-answer"><p>By PayPal. We agree on your plan on WhatsApp first, I send a PayPal payment link or invoice, and payment is made before delivery — I start planning as soon as it arrives. Prices are in USD and final — no hidden fees.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>3. How fast will I get my itinerary?</summary>
+            <div class="faq-answer"><p>Route Review within 2 working days, Essential within 3 working days, Signature and Companion within 3–5 working days. In a hurry? Add rush delivery and get it within 24 hours.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>4. What if my plans change?</summary>
+            <div class="faq-answer"><p>Every plan includes revision rounds (Companion is unlimited before departure). If your travel dates move, you can reschedule once for free within 6 months. Changed your mind before I've started? Full refund within 24 hours of payment.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>5. If I start with Route Review, can I upgrade?</summary>
+            <div class="faq-answer"><p>Yes — upgrade to Essential, Signature or Companion within 14 days of your Route Review and the full $29 is credited toward the bigger plan. You only pay the difference.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>6. Which cities do you cover?</summary>
+            <div class="faq-answer"><p>Shanghai, Suzhou, Hangzhou, Nanjing, Wuxi, Changzhou, Yangzhou, Wuzhen, Huangshan and Hongcun — the East China region this site is built around. Adding a stop outside the region? Ask me on WhatsApp and I'll tell you honestly if I can help.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-heading">
+      <div class="wrap">
+        <h2 id="final-heading">Tell me about your trip</h2>
+        <p>Dates, cities, who's coming, what you love — send it on WhatsApp and I'll reply personally, usually within a few hours (China time).</p>
+        <a class="btn" href="https://wa.me/8615572494967?text=Hi%2C%20I%20would%20like%20help%20planning%20my%20East%20China%20trip.%20Here%20are%20my%20dates%20and%20ideas%3A" target="_blank" rel="noopener" data-cta="whatsapp-message">Message me on WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="disclaimer">Visa and policy details in any plan reflect the latest official guidance at the time of writing — always confirm entry requirements with official sources before you fly.</p>
+    </div>
+  </footer>
+</body>
+</html>
