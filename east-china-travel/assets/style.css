@@ -8,18 +8,22 @@
   --paper-3:#e9e9e9;
   --ink:#111111;
   --ink-2:#333333;
-  --ink-soft:#6b6b6b;
+  --ink-soft:#595959;
   --jade:#1a1a1a;
   --jade-deep:#000000;
   --jade-pale:#e6e6e6;
   --cinnabar:#555555;
-  --gold:#777777;
+  --gold:#5c5c5c;
   --line:#d6d6d6;
   --line-ink:#111111;
   --font-cn:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   --font-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Noto Serif SC",serif;
   --shadow:6px 6px 0 rgba(17,17,17,.12);
+  --ease-spring:cubic-bezier(.22,1,.36,1);
+  --radius-card:16px;
+  --card-shadow:0 2px 6px rgba(17,17,17,.04),0 12px 28px rgba(17,17,17,.07);
+  --card-shadow-hover:0 6px 14px rgba(17,17,17,.07),0 20px 42px rgba(17,17,17,.11);
   --max:1200px;
 }
 *{box-sizing:border-box}
@@ -510,8 +514,9 @@ button{font-family:inherit;cursor:pointer}
   .hero-badge{left:8px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto!important}
+  *,*:before,*:after{animation:none!important;transition-property:opacity,color,background-color,border-color!important;transition-duration:.2s!important;transition-timing-function:linear!important}
+  .reveal,.reveal.in{opacity:1;transform:none!important}
 }
 
 .app-dl{display:flex;gap:6px;margin-top:14px}
@@ -693,4 +698,114 @@ img{max-width:100%;height:auto}
   .plan-teaser-foot{flex-direction:column;align-items:stretch}
   .plan-teaser-foot .btn{justify-content:center;width:100%}
   .hero-quick a.hero-plan-link{display:inline-block;margin-left:0;margin-top:6px}
+}
+
+/* ---------- Apple HIG polish (style-only overrides) ---------- */
+.site-header{
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:0;
+  transition:background-color .32s var(--ease-spring);
+}
+.site-header:after{
+  content:"";position:absolute;left:0;right:0;top:100%;height:16px;
+  background:linear-gradient(180deg,rgba(17,17,17,.06),rgba(17,17,17,0));
+  opacity:0;pointer-events:none;transition:opacity .32s var(--ease-spring);
+}
+.site-header.is-scrolled{background:rgba(255,255,255,.82)}
+.site-header.is-scrolled:after{opacity:1}
+
+/* Hero typography & HIG quick-entry buttons */
+.hero-title{letter-spacing:-.02em;line-height:1.05;margin:0 0 30px}
+.hero-title em{margin-top:18px;font-weight:500;color:var(--ink-soft)}
+.hero-position{font-weight:400;color:var(--ink-soft);margin:0 0 14px;line-height:1.6}
+.hero-lead{font-weight:400;color:var(--ink-soft);margin:0 0 30px}
+.hero-lead b{color:var(--ink)}
+.hero-quick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--ink-soft);margin:18px 0 0}
+.hero-quick span{flex:1 1 100%;margin-bottom:2px}
+.hero-quick a,.hero-quick a.hero-plan-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;margin:0;padding:11px 18px;
+  border:1px solid rgba(17,17,17,.25);border-radius:10px;
+  background:#fff;color:var(--ink);font-size:13px;font-weight:600;line-height:1.3;
+  box-shadow:0 1px 2px rgba(17,17,17,.04);text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease-out,background-color .1s ease-out,color .1s ease-out,border-color .1s ease-out,box-shadow .1s ease-out;
+}
+.hero-quick a:hover{background:#f0f0f0;color:#000;border-color:var(--ink)}
+.hero-quick a.hero-plan-link{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero-quick a.hero-plan-link:hover{background:#2e2e2e;border-color:#2e2e2e}
+.hero-quick a:active{transform:scale(.97);background:#e2e2e2;color:#000;border-color:#000;transition-duration:.1s}
+.hero-quick a.hero-plan-link:active{background:#3d3d3d;color:#fff;border-color:#3d3d3d}
+
+/* Unified card radius (16px) & one soft elevation system */
+.rail-card,.dest-card,.route-card,.rb-panel,.rb-city,.info-card,.purpose-card,.day-card,.spot-tile,.free-item{
+  border-radius:var(--radius-card);
+  box-shadow:var(--card-shadow);
+}
+.rail-card,.dest-card,.route-card{border-color:rgba(17,17,17,.14)}
+.rb-panel{overflow:hidden}
+.rb-city{border-color:rgba(17,17,17,.14)}
+.rb-city.on{border-width:2px;box-shadow:var(--card-shadow-hover)}
+.info-card,.purpose-card,.day-card,.spot-tile{border-color:rgba(17,17,17,.14)}
+.plan-teaser .info-card{padding:28px 24px 26px}
+.plan-teaser .plan-card-popular{border:2px solid var(--ink);padding:27px 23px 25px;background:var(--paper-2)}
+.plan-badge{border-radius:999px;padding:5px 10px;top:16px;right:18px;line-height:1.2}
+.plan-card-popular .ic-num{display:block;padding-right:104px}
+.card-tag,.reg-tag{border-radius:8px}
+
+/* Spring-like critically damped easing (no overshoot) across interactions */
+.rail-card,.dest-card,.route-card,.rb-city,.info-card,.purpose-card,.day-card,.spot-tile,.btn,.filter,.mode-chip,.rb-chip,.copy-btn,.app-dl-btn,.wa-float-btn{
+  transition:transform .32s var(--ease-spring),box-shadow .32s var(--ease-spring),background-color .2s var(--ease-spring),color .2s var(--ease-spring),border-color .2s var(--ease-spring),opacity .2s var(--ease-spring);
+}
+.rail-card:hover,.route-card:hover,.info-card:hover{transform:translateY(-3px);box-shadow:var(--card-shadow-hover)}
+.dest-card:hover{box-shadow:var(--card-shadow-hover)}
+.dest-card .pic img{transition:transform .6s var(--ease-spring)}
+.card-img img{transition:transform .6s var(--ease-spring)}
+.reveal{transition:opacity .55s var(--ease-spring),transform .55s var(--ease-spring)}
+.nav-links a{transition:color .2s var(--ease-spring),background-color .2s var(--ease-spring),border-color .2s var(--ease-spring),transform .1s ease-out}
+.btn:active,.filter:active,.mode-chip:active,.rb-chip:active,.copy-btn:active,.app-dl-btn:active,.wa-float-btn:active{
+  transition-duration:.1s;transition-timing-function:ease-out;
+}
+.de-reset{transition:transform .1s ease-out,background-color .1s ease-out,color .1s ease-out}
+.de-reset:active{transform:scale(.97)}
+
+/* Dark visa panel labels need light text for >=4.5:1 contrast */
+.visa-panel label,.visa-panel .visa-field label{color:#c4c4c4}
+
+/* Empty state guidance never squeezed or left blank */
+.dest-empty{grid-column:1/-1;width:100%;border-radius:var(--radius-card);box-shadow:var(--card-shadow);border:1px dashed rgba(17,17,17,.32);background:var(--paper-2)}
+
+@media(max-width:960px){
+  .nav-links{
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);
+    backdrop-filter:blur(20px) saturate(180%);
+    border-bottom:0;border-radius:0 0 16px 16px;
+    box-shadow:0 16px 32px rgba(17,17,17,.1);
+  }
+}
+@media(max-width:640px){
+  .hero-title{letter-spacing:-.02em;line-height:1.05;margin-bottom:26px}
+  .hero-title em{margin-top:14px}
+  .hero-quick{gap:10px}
+  .hero-quick a,.hero-quick a.hero-plan-link{flex:1 1 calc(50% - 5px);margin:0;padding:11px 12px;text-align:center}
+  .plan-teaser .info-card,.plan-teaser .plan-card-popular{padding:22px 18px}
+  .plan-card-popular{padding-top:48px!important}
+  .plan-card-popular .plan-badge{top:16px;left:18px;right:auto}
+  .plan-card-popular .ic-num{padding-right:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*:before,*:after{
+    animation:none!important;
+    transform:none!important;
+    transition-property:opacity,color,background-color,border-color,box-shadow!important;
+    transition-duration:.2s!important;
+    transition-timing-function:linear!important;
+  }
+  .reveal{opacity:0;transform:none!important;transition:opacity .2s linear!important}
+  .reveal.in{opacity:1;transform:none!important}
 }

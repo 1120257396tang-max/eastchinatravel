@@ -66,8 +66,23 @@
 
     /* Header */
     .site-header {
-      border-bottom: 1px solid var(--line);
+      border-bottom: 0;
       padding: 22px 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 247, 240, 0.74);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    .site-header::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      height: 14px;
+      background: linear-gradient(180deg, rgba(28,27,24,0.05), rgba(28,27,24,0));
+      pointer-events: none;
     }
 
     .site-name {
@@ -150,7 +165,10 @@
 
     /* Buttons */
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
       padding: 13px 24px;
       font-family: var(--sans);
       font-size: 0.92rem;
@@ -159,10 +177,24 @@
       text-decoration: none;
       text-align: center;
       border: 1px solid var(--ink);
+      border-radius: 10px;
       background: var(--ink);
       color: var(--bg);
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.1s ease-out, background-color 0.1s ease-out, color 0.1s ease-out, border-color 0.1s ease-out, box-shadow 0.32s cubic-bezier(.22,1,.36,1);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+      background: #3a3832;
+      border-color: #3a3832;
+      transition-duration: 0.1s;
+    }
+
+    .btn-outline:active {
+      background: var(--ink);
+      color: var(--bg);
     }
 
     .btn:hover {
@@ -205,8 +237,16 @@
       display: flex;
       flex-direction: column;
       background: var(--paper);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(28,27,24,0.14);
+      border-radius: 16px;
       padding: 32px 28px 28px;
+      box-shadow: 0 2px 6px rgba(28,27,24,0.04), 0 12px 28px rgba(28,27,24,0.07);
+      transition: transform 0.32s cubic-bezier(.22,1,.36,1), box-shadow 0.32s cubic-bezier(.22,1,.36,1);
+    }
+
+    .plan:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(28,27,24,0.07), 0 20px 42px rgba(28,27,24,0.11);
     }
 
     .plan-featured {
@@ -216,12 +256,23 @@
     }
 
     .plan-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 24px;
-      margin-bottom: 14px;
+      position: relative;
+      display: block;
+      height: 66px;
+      margin-bottom: 16px;
+    }
+
+    .plan-top .plan-name {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      margin: 0;
+    }
+
+    .plan-top .badge {
+      position: absolute;
+      left: 0;
+      top: 0;
     }
 
     .plan-name {
@@ -235,8 +286,12 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 4px 9px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 10px;
       border: 1px solid var(--ink);
+      border-radius: 999px;
       background: var(--ink);
       color: var(--bg);
       white-space: nowrap;
@@ -350,8 +405,10 @@
 
     .free-item {
       background: var(--paper);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(28,27,24,0.14);
+      border-radius: 16px;
       padding: 26px 28px;
+      box-shadow: 0 2px 6px rgba(28,27,24,0.04), 0 12px 28px rgba(28,27,24,0.07);
     }
 
     .free-item p {
@@ -461,8 +518,19 @@
 
     @media (max-width: 520px) {
       .wrap { padding: 0 18px; }
-      .plan, .plan-featured { padding: 26px 22px; }
+      .plan { padding: 26px 22px; }
+      .plan-featured { padding: 25px 21px; }
       .addon-list li { flex-direction: column; gap: 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transform: none !important;
+        transition-property: opacity, color, background-color, border-color, box-shadow !important;
+        transition-duration: 0.2s !important;
+        transition-timing-function: linear !important;
+      }
     }
   </style>
 </head>

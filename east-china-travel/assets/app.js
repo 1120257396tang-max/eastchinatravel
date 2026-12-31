@@ -174,6 +174,14 @@
     else if (href && href === here) a.classList.add('active');
   });
 
+  /* ---------- header glass scroll edge ---------- */
+  var glassHeader = document.querySelector('.site-header');
+  if (glassHeader) {
+    var syncGlassHeader = function () { glassHeader.classList.toggle('is-scrolled', (window.scrollY || 0) > 8); };
+    window.addEventListener('scroll', syncGlassHeader, { passive: true });
+    syncGlassHeader();
+  }
+
   /* ---------- reveal ---------- */
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -822,7 +830,7 @@
     });
 
     if (total === 0) {
-      setBi(summary, 'No cities match this purpose and region combination.', '当前目的与地区组合暂无匹配城市。');
+      setBi(summary, 'No matches — try removing a filter.', '没有匹配——试试减少筛选条件。')
     } else if (mode === 'all') {
       setBi(summary, 'Three travel purposes · ' + total + ' city matches shown, grouped by purpose.', '三大旅行目的方向 · 共 ' + total + ' 个城市匹配，按方向分组排列。');
     } else {
@@ -849,10 +857,10 @@
       var empty = document.createElement('div');
       empty.className = 'dest-empty';
       empty.innerHTML = '<p class="de-title"></p><p class="de-sub"></p><button type="button" class="de-reset"></button>';
-      setBi(empty.querySelector('.de-title'), 'No cities match this combination yet', '该组合暂无匹配城市');
-      setBi(empty.querySelector('.de-sub'), 'All cities here are still worth a look — try another purpose or region.', '换个旅行目的或地区试试，华东还有不少好地方。');
+      setBi(empty.querySelector('.de-title'), 'No matches — try removing a filter', '没有匹配——试试减少筛选条件')
+      setBi(empty.querySelector('.de-sub'), 'Remove a region or travel purpose filter above, or reset all filters below.', '取消上方一个地区或旅行目的筛选，或点击下方按钮重置全部筛选。')
       var reset = empty.querySelector('.de-reset');
-      setBi(reset, 'Show all purposes →', '查看全部目的 →');
+      setBi(reset, 'Reset all filters →', '重置全部筛选 →')
       reset.addEventListener('click', function () {
         chips.forEach(function (c) { c.classList.remove('active'); });
         var allChip = chips.filter(function (c) { return c.getAttribute('data-mode') === 'all'; })[0];
